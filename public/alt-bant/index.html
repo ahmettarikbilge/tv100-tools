@@ -145,6 +145,7 @@ let frames = [];
 let tgaInfo = null;
 let ffmpegInstance = null;
 let objectUrls = [];
+let pendingAutoStart = false;
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function setStatus(text, isError = false) {
@@ -209,7 +210,12 @@ function setFiles(list) {
     $('dimensions').textContent = `${info.width} × ${info.height} px · ${info.depth} bit · 25 kare/sn · ~${secs} sn`;
     $('convert').disabled = false;
     setStatus('Dönüştürmeye hazır.');
+    if (pendingAutoStart) {
+      pendingAutoStart = false;
+      convert();
+    }
   }).catch(error => {
+    pendingAutoStart = false;
     $('dimensions').textContent = error.message;
     setStatus(error.message, true);
   });
@@ -373,6 +379,16 @@ drop.addEventListener('drop', e => {
   drop.classList.remove('drag');
   setFiles(e.dataTransfer.files);
 });
+
+if (window.opener && new URLSearchParams(location.search).get('from') === 'tv') {
+  window.addEventListener('message', ev => {
+    if (ev.origin !== location.origin || ev.data?.type !== 'TV100_FILES' || !ev.data.files?.length) return;
+    if (ev.data.options?.includeMov) $('movAlpha').checked = true;
+    pendingAutoStart = Boolean(ev.data.options?.autoStart);
+    setFiles(ev.data.files);
+  });
+  window.opener.postMessage({ type: 'TV100_READY' }, location.origin);
+}
 </script>
 </body>
 </html>
