@@ -1,0 +1,37 @@
+﻿<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081326">
+<title>Hava Durumu | TV100</title>
+<style>
+:root{color-scheme:dark;--navy:#102542;--red:#ed1838;--cyan:#42efff;--ink:#edf7ff;--muted:#91a9c6;--line:#2e4864}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#183457 0,#0b172a 58%,#050a13 100%);color:var(--ink);font:14px/1.45 Arial,Helvetica,sans-serif;display:flex;justify-content:center;align-items:center;padding:24px}
+main{width:min(700px,100%);border:1px solid #526278;border-radius:20px;background:linear-gradient(145deg,#222d3f,#111a2a 65%,#273247);box-shadow:0 0 0 3px #080d17,0 0 36px #17dcf122,inset 0 1px 1px #ffffff2b;padding:26px}
+header{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid #42efff35}.logo{font-weight:900;letter-spacing:-2px;font-size:24px}.logo span{color:var(--red)}.divider{width:1px;height:24px;background:#506179}.title{font-size:12px;font-weight:700;letter-spacing:.14em;color:#b6cbe3}.clock{margin-left:auto;color:#b5cee6;font-size:12px;font-variant-numeric:tabular-nums}
+h1{font-size:22px;margin:23px 0 5px;color:#f3faff}.hint{margin:0;color:var(--muted);font-size:12px}.places{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:21px}.place{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:var(--ink);min-height:150px;padding:18px;border:1px solid #34536e;border-radius:9px;background:linear-gradient(140deg,#142b45,#0c1a2d);transition:transform .15s,border-color .15s,box-shadow .15s}.place:hover,.place:focus-visible{outline:none;transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 0 20px #42efff26}.weather-icon{font-size:30px;line-height:1;margin-bottom:14px;filter:drop-shadow(0 0 8px #59dfff55)}.place strong{font-size:16px}.place small{margin-top:5px;color:#8fa9c5;font-size:11px}.go{margin-top:auto;padding-top:15px;color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:.12em}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:#748ba7;font-size:10px}.footer a{color:#9cb5d2;text-decoration:none}.footer a:hover{color:#fff}.note{margin-top:13px;color:#7188a4;font-size:10px}
+@media(max-width:520px){body{padding:14px}main{padding:19px}.places{grid-template-columns:1fr}.place{min-height:125px}.clock{font-size:10px}.title{font-size:10px}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+  <header><div class="logo">TV<span>100</span></div><div class="divider"></div><div class="title">HAVA DURUMU</div><time class="clock" id="clock">00:00:00</time></header>
+  <h1>Konum seç</h1>
+  <p class="hint">Bir konuma dokun; Windy tahmin ekranı yeni sekmede açılır.</p>
+  <section class="places" aria-label="Hava durumu konumları">
+    <a class="place" href="https://www.windy.com/41.070/28.996?40.552,28.996,8" target="_blank" rel="noopener noreferrer">
+      <span class="weather-icon" aria-hidden="true">☀️</span><strong>Mecidiyeköy</strong><small>İstanbul · Avrupa Yakası</small><span class="go">WINDY’DE AÇ&nbsp; ↗</span>
+    </a>
+    <a class="place" href="https://www.windy.com/40.967/29.267?40.449,29.267,8" target="_blank" rel="noopener noreferrer">
+      <span class="weather-icon" aria-hidden="true">🌤️</span><strong>Sultanbeyli</strong><small>İstanbul · Anadolu Yakası</small><span class="go">WINDY’DE AÇ&nbsp; ↗</span>
+    </a>
+  </section>
+  <div class="footer"><span>TV100 · YEREL UYGULAMALAR</span><a href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">Windy.com</a></div>
+  <p class="note">Tahminleri görmek için internet bağlantısı gerekir.</p>
+</main>
+<script>
+const clock=document.getElementById('clock');function tick(){clock.textContent=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

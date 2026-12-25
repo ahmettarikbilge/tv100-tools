@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c2c">
+<title>Alt Bant · TGA Dönüştürme | TV100</title>
+<style>
+:root{font:14px/1.45 "Segoe UI",Arial,sans-serif;color:#e8eff7;background:#0a1422;--panel:#101e30;--line:#283a50;--cyan:#59d9e8;--muted:#9aadbf;--green:#43c999;--amber:#f0b95b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 5%,#1a3550 0,#0b1625 47%,#08111c 100%)}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{width:min(1050px,calc(100% - 32px));margin:auto;padding:24px 0 44px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #1f3348}
+.back{display:inline-flex;align-items:center;gap:6px;color:#aeeefa;text-decoration:none;font-size:12px;font-weight:700;padding:6px 10px;border:1px solid #28465c;border-radius:6px;background:#102236}
+.back:hover{border-color:var(--cyan);background:#15304a}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:14px}
+.mark{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.16em}
+.top h1{font-size:24px;margin:6px 0 2px;letter-spacing:-.5px}
+.top p{margin:0;color:var(--muted);font-size:12px}
+.local{font-size:11px;color:#b3c5d7;white-space:nowrap}
+.local i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}
+.card{background:#101e30ef;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 12px 38px #0003}
+.drop-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch}
+.drop{min-height:124px;border:1px dashed #52718c;border-radius:9px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;cursor:pointer;background:#10253a88;transition:.15s}
+.drop:hover,.drop.drag{border-color:var(--cyan);background:#16314a}
+.drop strong{display:block;font-size:14px}
+.drop small{display:block;color:var(--muted);margin-top:6px;font-size:11px}
+.drop input,.pick-files input{display:none}
+.pick-files{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 16px;border:1px solid #344a61;border-radius:9px;background:#0d1c2e;color:#cfe2f3;font-size:12px;font-weight:700;cursor:pointer;text-align:center;transition:.15s}
+.pick-files:hover{border-color:var(--cyan);background:#142b42}
+.pick-files small{font-weight:400;color:var(--muted);font-size:10px}
+.info{display:flex;justify-content:space-between;gap:15px;margin:14px 0 18px;align-items:center}
+.info strong{font-size:13px}
+.info small{display:block;color:var(--muted);margin-top:3px;font-size:11px}
+.settings{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
+.field label{display:block;color:#abc0d3;font-size:10px;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+.field input[type=text]{width:100%;height:38px;background:#0b1726;border:1px solid #344a61;border-radius:6px;color:#e8eff7;padding:0 10px}
+.check{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;border:1px solid #344a61;border-radius:6px;color:#bed0df;font-size:11px;white-space:nowrap;cursor:pointer}
+.check input{accent-color:var(--cyan)}
+.actions{display:flex;align-items:center;gap:12px;margin-top:15px;flex-wrap:wrap}
+.primary{height:38px;padding:0 16px;border:0;border-radius:6px;background:#168b84;color:white;font-size:12px;font-weight:750}
+.primary:hover:not(:disabled){background:#1aa497}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.secondary{height:38px;padding:0 13px;border:1px solid #344a61;border-radius:6px;background:#0c1828;color:#b8cbe0;font-size:12px}
+.secondary:hover{border-color:var(--cyan);color:#fff}
+.status{font-size:11px;color:#b3c5d7}
+.status.err{color:#ff8f9b}
+.progress{height:6px;border-radius:5px;background:#1e3043;overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3a9bbd,var(--cyan));transition:width .15s}
+.preview{margin-top:18px;border:1px solid var(--line);border-radius:9px;background:#08121f;overflow:hidden}
+.preview-head{padding:10px 13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-size:11px;font-weight:700}
+.preview video{display:block;width:100%;max-height:58vh;background:#050a10}
+.outputs{display:flex;gap:8px;flex-wrap:wrap;padding:11px 13px}
+.outputs a{color:#aeeefa;background:#13283d;border:1px solid #28465c;border-radius:5px;padding:7px 11px;font-size:11px;font-weight:700;text-decoration:none}
+.outputs a:hover{border-color:var(--cyan)}
+.web-note{margin-top:14px;padding:10px 12px;border-radius:7px;background:#0c1b2c;border:1px solid #20364c;color:#93abc2;font-size:11px;line-height:1.5}
+.web-note b{color:#cde4f7}
+[hidden]{display:none!important}
+@media(max-width:640px){
+  .app{width:calc(100% - 20px);padding:16px 0}
+  .top{align-items:flex-start;flex-direction:column}
+  .top h1{font-size:20px}
+  .card{padding:13px}
+  .drop-row{grid-template-columns:1fr}
+  .settings{grid-template-columns:1fr}
+  .check{height:auto;min-height:36px;padding:8px 10px;white-space:normal}
+  .actions{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="nav">
+    <a class="back" href="/">← TV100 Tools</a>
+    <span class="local"><i></i>Tarayıcıda işlenir · Dosyalar yüklenmez</span>
+  </div>
+  <header class="top">
+    <div>
+      <div class="mark">TV100 · ALT BANT</div>
+      <h1>TGA karelerini videoya dönüştür</h1>
+      <p>Kare sayısı, süre ve kaynak ölçüsü otomatik alınır. Çıktı 25 kare/sn tarayıcı içinde (FFmpeg.wasm) hazırlanır.</p>
+    </div>
+  </header>
+  <section class="card">
+    <div class="drop-row">
+      <label id="drop" class="drop">
+        <span>
+          <strong>TGA klasörünü seç veya buraya bırak</strong>
+          <small>Klasördeki tüm .tga kareleri sırayla alınır</small>
+        </span>
+        <input id="folder" type="file" webkitdirectory directory multiple accept=".tga">
+      </label>
+      <label class="pick-files">
+        <span>TGA Dosyaları Seç</span>
+        <small>Çoklu dosya seçimi</small>
+        <input id="multiFiles" type="file" multiple accept=".tga">
+      </label>
+    </div>
+
+    <div class="info">
+      <div>
+        <strong id="summary">Henüz TGA klasörü seçilmedi.</strong>
+        <small id="dimensions">Klasör veya dosyalar seçildiğinde kare sayısı ve görüntü ölçüsü burada görünür.</small>
+      </div>
+      <small id="transfer"></small>
+    </div>
+
+    <div class="settings">
+      <div class="field">
+        <label for="outputName">ÇIKTI ADI</label>
+        <input id="outputName" type="text" value="alt_bant_25fps" maxlength="100">
+      </div>
+      <label class="check">
+        <input id="movAlpha" type="checkbox"> Şeffaf MOV (ProRes 4444) da oluştur
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="convert" class="primary" disabled>MP4 OLUŞTUR</button>
+      <button id="clearBtn" class="secondary" type="button" hidden>Temizle</button>
+      <span id="status" class="status">Önce TGA klasörünü veya dosyalarını seçin.</span>
+    </div>
+    <div class="progress" hidden><i id="progress"></i></div>
+
+    <section id="preview" class="preview" hidden>
+      <div class="preview-head">
+        <span>VİDEO ÖNİZLEMESİ</span>
+        <span id="frameInfo"></span>
+      </div>
+      <video id="video" controls playsinline></video>
+      <div id="outputs" class="outputs"></div>
+    </section>
+
+    <div class="web-note">
+      <b>Web Motoru Notu:</b> Dönüştürme işlemi doğrudan tarayıcınızda <b>FFmpeg.wasm</b> ile yapılır; dosyalarınız hiçbir sunucuya gönderilmez. İlk çalıştırmada ~30 MB video motoru önbelleğe alınır.
+    </div>
+  </section>
+</main>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+let frames = [];
+let tgaInfo = null;
+let ffmpegInstance = null;
+let objectUrls = [];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setStatus(text, isError = false) {
+  const el = $('status');
+  el.textContent = text;
+  el.className = 'status' + (isError ? ' err' : '');
+}
+function setProgress(value) {
+  $('progress').parentElement.hidden = false;
+  $('progress').style.width = Math.max(0, Math.min(100, value)) + '%';
+}
+function revokeUrls() {
+  for (const u of objectUrls) URL.revokeObjectURL(u);
+  objectUrls = [];
+}
+function frameSort(a, b) {
+  const pa = a.webkitRelativePath || a.name;
+  const pb = b.webkitRelativePath || b.name;
+  return pa.localeCompare(pb, 'tr', { numeric: true, sensitivity: 'base' });
+}
+async function inspectTga(file) {
+  const data = new DataView(await file.slice(0, 18).arrayBuffer());
+  if (data.byteLength < 18) throw new Error('İlk TGA karesi okunamadı.');
+  const width = data.getUint16(12, true);
+  const height = data.getUint16(14, true);
+  const depth = data.getUint8(16);
+  if (!width || !height) throw new Error('TGA görüntü ölçüsü okunamadı.');
+  return { width, height, depth };
+}
+function setFiles(list) {
+  revokeUrls();
+  frames = [...list].filter(f => /\.tga$/i.test(f.name)).sort(frameSort);
+  tgaInfo = null;
+  $('preview').hidden = true;
+  $('outputs').replaceChildren();
+  $('progress').parentElement.hidden = true;
+  $('transfer').textContent = '';
+
+  if (!frames.length) {
+    $('summary').textContent = 'Seçilen konumda TGA dosyası bulunamadı.';
+    $('dimensions').textContent = 'TGA karelerinin (.tga) seçildiğinden emin olun.';
+    $('convert').disabled = true;
+    $('clearBtn').hidden = true;
+    setStatus('Geçerli .tga dosyası bulunamadı.', true);
+    return;
+  }
+
+  const root = (frames[0].webkitRelativePath && frames[0].webkitRelativePath.split('/')[0])
+    || frames[0].name.replace(/[_-]?\d+\.tga$/i, '').replace(/\.[^.]+$/, '')
+    || 'alt_bant';
+  $('outputName').value = root.replace(/[^\p{L}\p{N}_-]+/gu, '_').replace(/^_+|_+$/g, '') + '_25fps';
+  const totalMb = (frames.reduce((n, f) => n + f.size, 0) / 1048576).toFixed(1);
+  $('summary').textContent = `${frames.length.toLocaleString('tr-TR')} TGA karesi`;
+  $('transfer').textContent = `${totalMb} MB · tarayıcıda işlenecek`;
+  $('dimensions').textContent = 'Kare özellikleri okunuyor…';
+  $('convert').disabled = true;
+  $('clearBtn').hidden = false;
+
+  inspectTga(frames[0]).then(info => {
+    tgaInfo = info;
+    const secs = (frames.length / 25).toFixed(2).replace(/\.00$/, '');
+    $('dimensions').textContent = `${info.width} × ${info.height} px · ${info.depth} bit · 25 kare/sn · ~${secs} sn`;
+    $('convert').disabled = false;
+    setStatus('Dönüştürmeye hazır.');
+  }).catch(error => {
+    $('dimensions').textContent = error.message;
+    setStatus(error.message, true);
+  });
+}
+
+async function fetchBlobUrl(url, mime) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Motor indirilemedi (${res.status}): ${url}`);
+  const buf = await res.arrayBuffer();
+  return URL.createObjectURL(new Blob([buf], { type: mime }));
+}
+
+async function loadFFmpeg() {
+  if (ffmpegInstance) return ffmpegInstance;
+  setStatus('FFmpeg.wasm motoru yükleniyor (ilk seferde ~30 MB)…');
+  setProgress(5);
+  const { FFmpeg } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
+  const ffmpeg = new FFmpeg();
+  const base = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
+  const coreURL = await fetchBlobUrl(`${base}/ffmpeg-core.js`, 'text/javascript');
+  const wasmURL = await fetchBlobUrl(`${base}/ffmpeg-core.wasm`, 'application/wasm');
+  await ffmpeg.load({ coreURL, wasmURL });
+  ffmpegInstance = ffmpeg;
+  return ffmpeg;
+}
+
+function safeName(raw) {
+  const cleaned = String(raw || '').replace(/[^\p{L}\p{N}_-]+/gu, '_').replace(/^_+|_+$/g, '');
+  return (cleaned || 'alt_bant_25fps').slice(0, 80);
+}
+
+async function convert() {
+  if (!frames.length || !tgaInfo) return;
+  revokeUrls();
+  $('convert').disabled = true;
+  $('preview').hidden = true;
+  $('outputs').replaceChildren();
+  setProgress(2);
+
+  const includeMov = $('movAlpha').checked;
+  const baseName = safeName($('outputName').value);
+  const written = [];
+
+  try {
+    const ffmpeg = await loadFFmpeg();
+    const { width, height } = tgaInfo;
+    const count = frames.length;
+
+    setStatus(`Kareler belleğe alınıyor · 0/${count}`);
+    for (let i = 0; i < count; i++) {
+      const fname = `frame_${String(i).padStart(10, '0')}.tga`;
+      const buf = new Uint8Array(await frames[i].arrayBuffer());
+      await ffmpeg.writeFile(fname, buf);
+      written.push(fname);
+      if (i % 10 === 0 || i === count - 1) {
+        setStatus(`Kareler belleğe alınıyor · ${i + 1}/${count}`);
+        setProgress(10 + Math.round(25 * ((i + 1) / count)));
+      }
+    }
+
+    let phaseStart = 35;
+    let phaseSpan = includeMov ? 35 : 62;
+    const onProgress = ({ progress }) => {
+      if (Number.isFinite(progress) && progress >= 0) {
+        const pct = phaseStart + Math.round(phaseSpan * Math.min(1, progress));
+        setProgress(pct);
+      }
+    };
+    ffmpeg.on('progress', onProgress);
+
+    try {
+      setStatus('MP4 (25 FPS · H.264) oluşturuluyor…');
+      const filter = `color=c=black:s=${width}x${height}:r=25[bg];[0:v]format=rgba[fg];[bg][fg]overlay=shortest=1:format=auto,format=yuv420p[v]`;
+      await ffmpeg.exec([
+        '-y', '-framerate', '25', '-start_number', '0', '-i', 'frame_%010d.tga',
+        '-filter_complex', filter, '-map', '[v]', '-an',
+        '-frames:v', String(count),
+        '-c:v', 'libx264', '-preset', 'fast', '-crf', '18',
+        '-pix_fmt', 'yuv420p', '-r', '25', '-movflags', '+faststart',
+        'output.mp4'
+      ]);
+
+      const mp4Data = await ffmpeg.readFile('output.mp4');
+      const mp4Blob = new Blob([mp4Data.buffer], { type: 'video/mp4' });
+      const mp4Url = URL.createObjectURL(mp4Blob);
+      objectUrls.push(mp4Url);
+      const outputs = [{ kind: 'mp4', name: `${baseName}.mp4`, url: mp4Url }];
+      await ffmpeg.deleteFile('output.mp4').catch(() => {});
+
+      if (includeMov) {
+        phaseStart = 70;
+        phaseSpan = 28;
+        setStatus('Şeffaf MOV (ProRes 4444) oluşturuluyor…');
+        await ffmpeg.exec([
+          '-y', '-framerate', '25', '-start_number', '0', '-i', 'frame_%010d.tga',
+          '-an', '-frames:v', String(count),
+          '-c:v', 'prores_ks', '-profile:v', '4',
+          '-pix_fmt', 'yuva444p10le', '-r', '25',
+          'output_alpha.mov'
+        ]);
+        const movData = await ffmpeg.readFile('output_alpha.mov');
+        const movBlob = new Blob([movData.buffer], { type: 'video/quicktime' });
+        const movUrl = URL.createObjectURL(movBlob);
+        objectUrls.push(movUrl);
+        outputs.push({ kind: 'mov', name: `${baseName}_alpha.mov`, url: movUrl });
+        await ffmpeg.deleteFile('output_alpha.mov').catch(() => {});
+      }
+
+      setProgress(100);
+      $('preview').hidden = false;
+      $('frameInfo').textContent = `${count.toLocaleString('tr-TR')} kare · ${width}×${height} · 25 kare/sn`;
+      $('video').src = mp4Url;
+      $('outputs').innerHTML = outputs.map(f =>
+        `<a href="${f.url}" download="${esc(f.name)}">${f.kind === 'mov' ? 'Şeffaf MOV' : 'MP4'} indir · ${esc(f.name)}</a>`
+      ).join('');
+      setStatus('Dönüşüm tamamlandı.');
+    } finally {
+      ffmpeg.off('progress', onProgress);
+      for (const f of written) await ffmpeg.deleteFile(f).catch(() => {});
+    }
+  } catch (error) {
+    console.error(error);
+    setStatus(error?.message || 'Dönüşüm tamamlanamadı.', true);
+  } finally {
+    $('convert').disabled = false;
+  }
+}
+
+$('folder').addEventListener('change', e => setFiles(e.target.files));
+$('multiFiles').addEventListener('change', e => setFiles(e.target.files));
+$('convert').addEventListener('click', convert);
+$('clearBtn').addEventListener('click', () => {
+  revokeUrls();
+  frames = [];
+  tgaInfo = null;
+  $('folder').value = '';
+  $('multiFiles').value = '';
+  $('summary').textContent = 'Henüz TGA klasörü seçilmedi.';
+  $('dimensions').textContent = 'Klasör veya dosyalar seçildiğinde kare sayısı ve görüntü ölçüsü burada görünür.';
+  $('transfer').textContent = '';
+  $('preview').hidden = true;
+  $('progress').parentElement.hidden = true;
+  $('convert').disabled = true;
+  $('clearBtn').hidden = true;
+  setStatus('Önce TGA klasörünü veya dosyalarını seçin.');
+});
+
+const drop = $('drop');
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+drop.addEventListener('drop', e => {
+  e.preventDefault();
+  drop.classList.remove('drag');
+  setFiles(e.dataTransfer.files);
+});
+</script>
+</body>
+</html>

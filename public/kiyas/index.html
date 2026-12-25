@@ -1,0 +1,315 @@
+﻿<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIYAS · TV100</title>
+<script src="../sade/xlsx.full.min.js"></script>
+<style>
+
+:root{--ink:#172126;--muted:#718087;--line:#e5e9e9;--paper:#f6f8f7;--white:#fff;--teal:#087f72;--teal2:#e8f5f2;--red:#c34545;--redbg:#fff0ef;--amber:#a56c12;--amberbg:#fff6e5;--blue:#4f6f9c;--bluebg:#eef3fb;--shadow:0 10px 35px #1e38300a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'Segoe UI',Tahoma,Arial,sans-serif}
+.shell{max-width:1440px;margin:auto;padding:0 38px 50px}.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font:800 17px 'Segoe UI',Tahoma,Arial,sans-serif;letter-spacing:-.5px}.logo{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:white;font-size:17px}
+.brand small{display:block;color:var(--muted);font:500 10px 'Segoe UI';letter-spacing:1.25px;margin-top:2px}.live{font-size:12px;color:var(--muted);border:1px solid var(--line);background:white;border-radius:20px;padding:8px 11px}
+.toptools{display:flex;align-items:center;gap:9px}.tool-link{font-size:11px;font-weight:700;color:var(--teal);text-decoration:none;padding:8px 10px;border-radius:8px}.tool-link:hover{background:var(--teal2)}
+.live:before{content:'';display:inline-block;width:7px;height:7px;background:#43ad82;border-radius:50%;margin-right:7px}
+.hero{padding:38px 0 25px;display:flex;justify-content:space-between;align-items:end;gap:20px}.eyebrow{color:var(--teal);font-size:10px;letter-spacing:1.7px;font-weight:700;margin-bottom:9px}
+.hero h1{font:800 30px 'Segoe UI',Tahoma,Arial,sans-serif;letter-spacing:-1.1px;margin:0}.hero p{margin:8px 0 0;color:var(--muted);font-size:13px;max-width:700px}
+.daterange{font-size:12px;color:var(--muted);border:1px solid var(--line);background:white;border-radius:9px;padding:10px 13px;white-space:nowrap}
+.uploadrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}.upload{border:1px solid var(--line);border-radius:13px;background:white;padding:18px 20px;display:flex;align-items:center;gap:15px;min-height:110px;box-shadow:var(--shadow)}
+.fileicon{width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:var(--teal2);color:var(--teal);display:grid;place-items:center;font-size:18px}
+.actual .fileicon{background:#edf2f8;color:var(--blue)}.uploadinfo{flex:1;min-width:0}.uploadinfo strong{font:700 13px 'Segoe UI',Tahoma,Arial,sans-serif;display:block}
+.uploadinfo span{color:var(--muted);font-size:11px;display:block;margin-top:4px}.filename{color:var(--teal)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actual .filename{color:var(--blue)!important}.pick{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:white;color:var(--ink);font:600 11px 'Segoe UI';cursor:pointer}
+.pick:hover{border-color:var(--teal);color:var(--teal)}input[type=file]{display:none}.actions{margin:15px 0 24px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.hint{font-size:11px;color:var(--muted);line-height:1.6}.primary{background:var(--teal);color:white;border:0;border-radius:8px;padding:11px 18px;font:700 12px 'Segoe UI';cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px #087f7226}
+.primary:hover{background:#066c62}.primary:disabled{opacity:.45;cursor:not-allowed}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:0 0 19px}.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:15px 16px;box-shadow:var(--shadow)}
+.metric label{color:var(--muted);font-size:11px}.metric strong{display:block;font:800 25px 'Segoe UI',Tahoma,Arial,sans-serif;letter-spacing:-1px;margin:9px 0 4px}.metric small{font-size:10px;color:var(--muted)}
+.metric .bad{color:var(--red)}.metric .good{color:var(--teal)}.metric .warn{color:var(--amber)}
+.results{border:1px solid var(--line);background:white;border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}
+.resulthead{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}.resulthead h2{font:700 15px 'Segoe UI',Tahoma,Arial,sans-serif;margin:0}
+.resulthead>span{font-size:11px;color:var(--muted);white-space:nowrap}.tagline{margin-top:8px;font-size:10px;color:#7b888b;line-height:1.6}
+.tablewrap{overflow:auto;max-height:560px}
+table{border-collapse:collapse;width:100%;min-width:1000px}th{text-align:left;color:#7d8a8e;font-size:9px;letter-spacing:.8px;font-weight:700;background:#fbfcfc;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0}
+td{padding:12px 14px;border-bottom:1px solid #eff1f0;font-size:11px;vertical-align:top;line-height:1.55}tbody tr:hover{background:#fbfdfc}
+.pill{padding:5px 8px;border-radius:20px;font-size:9px;font-weight:700;white-space:nowrap}.p-red{background:var(--redbg);color:var(--red)}
+.p-amber{background:var(--amberbg);color:var(--amber)}.p-blue{background:var(--bluebg);color:var(--blue)}.p-green{background:var(--teal2);color:var(--teal)}
+.muted{color:var(--muted)}.code{font-variant-numeric:tabular-nums;color:#647277;white-space:nowrap}.spotname{font-weight:600}.spotmeta{color:var(--muted);font-size:10px;margin-top:3px}
+.empty{padding:50px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}.foot{padding:13px 18px;border-top:1px solid var(--line);font-size:10px;color:#889498;display:flex;justify-content:space-between;gap:14px}
+.toast{position:fixed;bottom:22px;right:24px;background:#20302e;color:white;border-radius:9px;padding:12px 16px;font-size:12px;box-shadow:0 6px 24px #0002;display:none;max-width:470px;z-index:5}
+@media(max-width:950px){.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.shell{padding:0 16px 30px}.uploadrow{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.hero h1{font-size:25px}.topbar{height:62px}.toptools{gap:2px}.tool-link{font-size:10px;padding:7px 6px}.live{display:none}.actions{align-items:flex-start;flex-direction:column}.primary{width:100%}.foot{flex-direction:column}.daterange{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><div class="brand"><a href="/" style="text-decoration:none;color:var(--teal);font-size:12px;font-weight:700;border:1px solid var(--line);padding:6px 10px;border-radius:8px;background:#fff">← Ana Ekran</a><div class="logo">↗</div><div>KIYAS<small>MAESTRO NİYETİ · KANTAR ÖLÇÜMÜ</small></div></div><div class="toptools"><a class="tool-link" href="Maestro_Kantar_Cevirici.html">Maestro’yu dönüştür ↗</a><span class="live">Dosyalar tarayıcıda işlenir</span></div></header>
+<section class="hero"><div><div class="eyebrow">NİYET EDİLEN AKIŞ ↔ ÖLÇÜLEN YAYIN</div><h1>Benzerlikleri ve farkları gör</h1><p>Maestro akışını Kantar ölçümüyle reklam içeriği ve süresine göre karşılaştır. Saat bilgisi yalnızca Kantar ölçümünde gösterilir.</p></div><div class="daterange" id="fileDate">İki dosyayı yükleyin</div></section>
+<section class="uploadrow">
+<div class="upload"><div class="fileicon">▤</div><div class="uploadinfo"><strong>Niyet edilen akış · Maestro</strong><span>Yayın için gönderilen plan</span><span class="filename" id="planName">Dosya seçilmedi</span></div><label class="pick" for="planFile">Maestro seç</label><input id="planFile" type="file" accept=".xlsx,.xls,.csv"></div>
+<div class="upload actual"><div class="fileicon">◷</div><div class="uploadinfo"><strong>Ölçülen yayın · Kantar</strong><span>Gerçekleşen yayın raporu</span><span class="filename" id="actualName">Dosya seçilmedi</span></div><label class="pick" for="actualFile">Kantar seç</label><input id="actualFile" type="file" accept=".xlsx,.xls,.csv"></div>
+</section>
+<div class="actions"><span class="hint">Süre ve reklam içeriği karşılaştırılır. Maestro saatleri eşleşmede kullanılmaz; Kantar saati sonuçlarda bilgi olarak görünür.</span><button class="primary" id="analyze" disabled>Benzerlikleri ve farkları bul&nbsp; ↗</button></div>
+<section class="metrics">
+<div class="metric"><label>Benzer</label><strong class="good" id="mMatched">—</strong><small>İçerik ve süre örtüşüyor</small></div>
+<div class="metric"><label>Süre farklı</label><strong class="warn" id="mDuration">—</strong><small>İçerik benzer, ölçüm süresi farklı</small></div>
+<div class="metric"><label>Yalnızca Maestro</label><strong class="bad" id="mPlanOnly">—</strong><small>Niyette var, ölçümde bulunamadı</small></div>
+<div class="metric"><label>Yalnızca Kantar</label><strong id="mActualOnly">—</strong><small>Ölçümde var, niyette bulunamadı</small></div>
+</section>
+<section class="results">
+<div class="resulthead"><div><h2>Karşılaştırma</h2><div class="tagline" id="summary">İki dosyayı yükleyip karşılaştırmayı başlatın.</div></div><span id="rowCount">0 kayıt</span></div>
+<div class="tablewrap"><table><thead><tr><th>SONUÇ</th><th>NİYET · MAESTRO</th><th>SÜRE</th><th>ÖLÇÜM · KANTAR</th><th>SÜRE</th><th>FARK</th><th>KANTAR SAATİ</th><th>AÇIKLAMA</th></tr></thead><tbody id="rows"><tr><td colspan="8"><div class="empty">Dosyaları seçince benzerlik ve farklar burada görünecek.</div></td></tr></tbody></table></div>
+<div class="foot"><span>KIYAS · Niyet ve ölçüm karşılaştırması</span><span>Tür etiketleri bilgi amaçlıdır; eşleşme içeriğe ve süreye dayanır.</span></div>
+</section>
+</div><div class="toast" id="toast" role="status"></div>
+<script>
+const parsed={plan:null,actual:null};
+let findings=[],hasCompared=false;
+const $=s=>document.querySelector(s);
+const norm=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+const escapeHTML=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function notify(text){const node=$('#toast');node.textContent=text;node.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>node.style.display='none',6500)}
+function rawSeconds(value){
+ if(value==null||value==='')return null;
+ if(value instanceof Date)return value.getUTCHours()*3600+value.getUTCMinutes()*60+value.getUTCSeconds();
+ if(typeof value==='number')return value<1?Math.round(value*86400):Math.round(value);
+ const text=String(value).trim();
+ const clock=text.match(/^(\d{1,3}):(\d{1,2})(?::(\d{1,2})(?:\.\d+)?)?$/);
+ if(clock)return Number(clock[1])*3600+Number(clock[2])*60+Number(clock[3]||0);
+ const sec=text.match(/^(\d+(?:[.,]\d+)?)\s*(?:sn|saniye|sec|seconds?)?$/i);
+ if(sec)return Math.round(Number(sec[1].replace(',','.')));
+ const quoted=text.match(/(\d+)\s*(?:''|'|”|")/);
+ if(quoted)return Number(quoted[1]);
+ return null;
+}
+function displayTime(value){
+ if(value==null||value==='')return '';
+ if(typeof value==='number'&&value>=0&&value<1){const s=Math.round(value*86400);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+ if(value instanceof Date)return [value.getUTCHours(),value.getUTCMinutes(),value.getUTCSeconds()].map(x=>String(x).padStart(2,'0')).join(':');
+ const text=String(value).trim();
+ if(/^\d{1,3}:\d\d$/.test(text))return text+':00';
+ return text;
+}
+function durationLabel(value){const sec=rawSeconds(value);return sec==null?'':sec+' sn'}
+function formatTotal(seconds){const min=Math.floor(seconds/60),sec=seconds%60;return min?min+' dk '+sec+' sn':sec+' sn'}
+function gridFromXlsx(buf,expected){
+ if(typeof XLSX==='undefined')throw new Error('Yerel Excel okuyucusu yüklenemedi. KIYAS sayfasını ALPHA klasöründen açıp tekrar deneyin.');
+ const workbook=XLSX.read(buf,{type:'array',cellDates:false,WTF:true});
+ let lastError=null;
+ for(const sheetName of workbook.SheetNames){
+  const grid=XLSX.utils.sheet_to_json(workbook.Sheets[sheetName],{header:1,defval:null,raw:true});
+   try{return parseGrid(grid,sheetName,expected)}catch(e){lastError=e}
+ }
+ throw lastError||new Error('Excel içinde tanınan bir reklam tablosu bulunamadı.');
+}
+function readFile(file,expected){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=e=>{
+   try{
+    if(/\.csv$/i.test(file.name)){
+     if(typeof XLSX==='undefined')throw new Error('Yerel Excel okuyucusu yüklenemedi.');
+     const workbook=XLSX.read(new TextDecoder('utf-8').decode(new Uint8Array(e.target.result)),{type:'string'});
+     const grid=XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]],{header:1,defval:null,raw:true});
+      resolve(parseGrid(grid,workbook.SheetNames[0]||'CSV',expected));return;
+    }
+     resolve(gridFromXlsx(e.target.result,expected));
+   }catch(err){reject(err)}
+  };
+  reader.onerror=()=>reject(new Error('Dosya okunamadı.'));
+  reader.readAsArrayBuffer(file);
+ });
+}
+function parseGrid(grid,sheetName,expected){
+ let headerIndex=-1;
+ for(let i=0;i<Math.min(grid.length,40);i++){
+  const row=(grid[i]||[]).map(norm).join('|');
+  if((row.includes('materyal')&&(row.includes('urun')||row.includes('program')||row.includes('vpmsid')))||(row.includes('baslangic')&&row.includes('versiyon'))){headerIndex=i;break}
+ }
+ if(headerIndex<0)throw new Error('Başlık satırı bulunamadı.');
+ const headers=(grid[headerIndex]||[]).map(v=>String(v==null?'':v).trim());
+ const col=keys=>headers.findIndex(h=>keys.some(k=>norm(h).includes(k)));
+ const ix={
+  id:col(['vpmsid','spotid','reklamid','ref']),
+  time:col(['gerceklesmesaati','yayinsaati','airtime','baslangic','saat']),
+  program:col(['program','kusakisim']),
+  product:col(['urunadi','reklamveren','marka','firmagrubu','firma']),
+  campaign:col(['reklamslogani','kampanya','slogan']),
+  material:col(['materyaladi','spotadi','kasetadi','versiyon','materyal']),
+  type:col(['spottipi','tip']),
+  duration:col(['sure','spotlength','duration'])
+ };
+ if(ix.product<0&&ix.material<0)throw new Error('Reklamveren veya materyal sütunu tanınmadı.');
+ const convertedPlan=sheetName==='Kantar Benzeri'&&headers.some(h=>norm(h)==='baslangic')&&headers.some(h=>norm(h)==='versiyon')&&headers.some(h=>norm(h)==='kusakisim');
+ const planLike=(ix.time>=0&&norm(headers[ix.time])==='saat')||convertedPlan;
+ if(expected==='plan'&&!planLike)throw new Error('Bu dosya Maestro niyet akışı biçiminde görünmüyor.');
+ if(expected==='actual'&&(planLike||!headers.some(h=>norm(h)==='baslangic')||!headers.some(h=>norm(h)==='versiyon')))throw new Error('Bu dosya Kantar ölçüm raporu biçiminde görünmüyor.');
+ let activeTime='',activeProgram='';
+ const rows=[];
+ for(let ri=headerIndex+1;ri<grid.length;ri++){
+  const row=grid[ri]||[];
+  if(!row.some(v=>v!=null&&String(v).trim()!==''))continue;
+  const product=ix.product>=0?row[ix.product]:null;
+  const campaign=ix.campaign>=0?row[ix.campaign]:null;
+  const material=ix.material>=0?row[ix.material]:null;
+  const durationValue=ix.duration>=0?row[ix.duration]:null;
+  const timeValue=ix.time>=0?row[ix.time]:null;
+  const matNorm=norm(material);
+  const sectionRow=planLike&&ix.time>=0&&timeValue!=null&&!product&&!campaign&&(!material||matNorm.startsWith('program')||matNorm==='reklamkusagi');
+  if(sectionRow){activeTime=displayTime(timeValue);if(ix.program>=0&&row[ix.program])activeProgram=String(row[ix.program]);continue}
+   const footer=/^(toplamspot|gunlukreklamsuresi|maximumreklamsuresi|kullanilanreklamorani|kullanilmayanreklamorani|materyaltipi|suresn|spot|sure|kusaksure|sponsorluk|tekreklam|normalspot|hareketlibant|jenerik|gercekilk|gercekilk3son3|gercekilkson|birreklamara)$/.test(matNorm);
+  if(footer)continue;
+  if(durationValue==null||(!product&&!campaign&&!material))continue;
+   const typeValue=ix.type>=0?String(row[ix.type]||'').trim():'';
+   if(planLike&&/^\d+(?:[.,]\d+)?$/.test(typeValue))continue;
+  const duration=displayTime(durationValue);
+   const durationSeconds=rawSeconds(duration);
+   if(durationSeconds==null||durationSeconds<=0)continue;
+  let time=displayTime(timeValue);
+  if(planLike&&(!time||/^(opt|pt|off|primetime|-)$/.test(norm(time))))time=activeTime;
+  rows.push({
+   id:(ix.id>=0?String(row[ix.id]||'').trim():'')||(planLike&&ix.program>=0&&/^\(.+\)$/.test(String(row[ix.program]||'').trim())?String(row[ix.program]).trim():''),
+   time:time||activeTime,
+   timeSeconds:planLike?null:rawSeconds(time),
+   program:convertedPlan?(ix.program>=0&&row[ix.program]?String(row[ix.program]):''):(planLike?activeProgram:(ix.program>=0&&row[ix.program]?String(row[ix.program]):activeProgram)),
+   product:String(product||'').trim(),
+   campaign:String(campaign||'').trim(),
+   material:String(material||'').trim(),
+    type:typeValue,
+   duration:duration,
+    durationSeconds:durationSeconds,
+   row:ri+1,
+    sheet:sheetName,
+    family:planLike?(norm(typeValue)==='hb'?'band':'spot'):(norm(typeValue).includes('cerceve')||norm(typeValue).includes('bant')?'band':'spot')
+  });
+ }
+ if(!rows.length)throw new Error('Reklam satırı bulunamadı. Dosya başlıkları beklenen Plan / Gerçekleşen düzeninde değil.');
+  if(!planLike)rows.sort((a,b)=>(a.timeSeconds==null?Infinity:a.timeSeconds)-(b.timeSeconds==null?Infinity:b.timeSeconds)||a.row-b.row);
+ return {rows:rows,headers:headers,headerRow:headerIndex+1,sheet:sheetName,planLike:planLike};
+}
+for(const key of ['plan','actual']){
+ $('#'+key+'File').addEventListener('change',async event=>{
+  const file=event.target.files[0];if(!file)return;
+   event.target.value='';
+   const label=$('#'+key+'Name');label.textContent='Okunuyor…';parsed[key]=null;findings=[];hasCompared=false;$('#summary').textContent='İki dosyayı yükleyip karşılaştırmayı başlatın.';render();updateFileState();
+  try{
+   parsed[key]=await readFile(file,key);
+   label.textContent=file.name+' · '+parsed[key].rows.length+' kayıt';
+   label.title='Sayfa: '+parsed[key].sheet+' · Başlık satırı: '+parsed[key].headerRow;
+   updateFileState();
+  }catch(err){
+   parsed[key]=null;label.textContent='Dosya okunamadı';updateFileState();
+   notify(err.message||'Dosya okunamadı.');
+  }
+ });
+}
+function updateFileState(){
+ $('#analyze').disabled=!(parsed.plan&&parsed.actual);
+ if(parsed.plan&&parsed.actual)$('#fileDate').textContent=parsed.plan.rows.length+' niyet · '+parsed.actual.rows.length+' ölçüm';
+ else if(parsed.plan)$('#fileDate').textContent=parsed.plan.rows.length+' Maestro kaydı · Kantar dosyası bekleniyor';
+ else if(parsed.actual)$('#fileDate').textContent=parsed.actual.rows.length+' Kantar kaydı · Maestro dosyası bekleniyor';
+ else $('#fileDate').textContent='İki dosyayı yükleyin';
+}
+function tokens(value){
+ const ignore=new Set(['sn','saniye','tanitimi','reklam','reklami','spot','kampanyasi','kampanya','revize','ekim','2026','2025','program','grubu','group','bankasi','san','tic','a','s']);
+ const text=String(value||'').replace(/\b\d+\s*(?:sn\b|saniye\b|sec\b|''|["”])/gi,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('tr').replace(/ı/g,'i');
+ return new Set((text.match(/[a-z0-9]{2,}/g)||[]).filter(w=>!ignore.has(w)));
+}
+function textScore(plan,actual){
+ const left=tokens([plan.product,plan.campaign,plan.material].join(' '));
+ const right=tokens([actual.product,actual.campaign,actual.material].join(' '));
+ if(!left.size||!right.size)return 0;
+ let common=0;for(const word of left)if(right.has(word))common++;
+ const union=new Set([...left,...right]).size;
+ let score=Math.min(4.5,common*1.25)+(union?2.2*common/union:0);
+ const pMat=norm(plan.material),aMat=norm(actual.material),pProd=norm(plan.product),aProd=norm(actual.product);
+ if(pMat&&aMat&&(pMat===aMat||pMat.includes(aMat)||aMat.includes(pMat)))score+=2.4;
+ if(pProd&&aProd&&(pProd===aProd||pProd.includes(aProd)||aProd.includes(pProd)))score+=2.4;
+ return Math.min(score,8);
+}
+function pairScore(plan,actual){
+ if(plan.family!==actual.family)return null;
+ const sameDuration=plan.durationSeconds!=null&&actual.durationSeconds!=null&&plan.durationSeconds===actual.durationSeconds;
+ const name=textScore(plan,actual);
+ if(name<2.2||(!sameDuration&&name<4.8))return null;
+ const difference=Math.abs(plan.durationSeconds-actual.durationSeconds);
+ const assignmentScore=name*100+(sameDuration?20:0)-Math.min(difference,600)*.01;
+ return {score:assignmentScore,sameDuration:sameDuration,nameScore:name,difference:difference};
+}
+function maximumAssignment(plans,actuals){
+ const n=plans.length,m=actuals.length,columns=m+n;
+ if(!n)return {assigned:[],unmatchedActuals:actuals.map((_,i)=>i)};
+ const edges=plans.map(p=>actuals.map(a=>pairScore(p,a)));
+ const u=Array(n+1).fill(0),v=Array(columns+1).fill(0),p=Array(columns+1).fill(0),way=Array(columns+1).fill(0),infinity=1e9;
+ for(let i=1;i<=n;i++){
+  p[0]=i;let j0=0;const minv=Array(columns+1).fill(infinity),used=Array(columns+1).fill(false);
+  do{
+   used[j0]=true;const i0=p[j0];let delta=infinity,j1=0;
+   for(let j=1;j<=columns;j++)if(!used[j]){
+    const edge=j<=m?edges[i0-1][j-1]:null;
+    const cost=j<=m?(edge?-edge.score:infinity):0;
+    const cur=cost-u[i0]-v[j];if(cur<minv[j]){minv[j]=cur;way[j]=j0}if(minv[j]<delta){delta=minv[j];j1=j}
+   }
+   for(let j=0;j<=columns;j++){if(used[j]){u[p[j]]+=delta;v[j]-=delta}else minv[j]-=delta}
+   j0=j1;
+  }while(p[j0]!==0);
+  do{const j1=way[j0];p[j0]=p[j1];j0=j1}while(j0!==0);
+ }
+ const assigned=Array(n).fill(null),usedActual=new Set();
+ for(let j=1;j<=m;j++)if(p[j]>0){const planIndex=p[j]-1,edge=edges[planIndex][j-1];if(edge){assigned[planIndex]={actualIndex:j-1,pair:edge};usedActual.add(j-1)}}
+ return {assigned,unmatchedActuals:actuals.map((_,i)=>i).filter(i=>!usedActual.has(i))};
+}
+function analyze(){
+ if(!parsed.plan||!parsed.actual)return;
+ const plans=parsed.plan.rows,actuals=parsed.actual.rows;
+  const result=maximumAssignment(plans,actuals);findings=[];hasCompared=true;
+ result.assigned.forEach((match,i)=>{
+  const plan=plans[i];
+  if(!match){findings.push({kind:'planOnly',plan:plan,actual:null,reason:'Maestro niyetinde var; Kantar ölçümünde içerik karşılığı bulunamadı.'});return}
+  const actual=actuals[match.actualIndex],pair=match.pair;
+  let kind='review',reason='İçerik benzerliği kesin değil; kaydı gözden geçirin.';
+  if(pair.nameScore>=5.2&&pair.sameDuration){kind='matched';reason='Reklam içeriği ve süre benzer.'}
+  else if(pair.nameScore>=4.8&&!pair.sameDuration){kind='durationMismatch';reason='Reklam içeriği benzer; Kantar süresi '+durationLabel(actual.duration)+' ölçüldü.'}
+  else if(pair.sameDuration){reason='Süre aynı; reklam içeriği kısmen benziyor.'}
+  else reason='İçerik kısmen benziyor; Kantar süresi '+durationLabel(actual.duration)+' ölçüldü.';
+  findings.push({kind:kind,plan:plan,actual:actual,pair:pair,reason:reason});
+ });
+ result.unmatchedActuals.forEach(i=>findings.push({kind:'actualOnly',plan:null,actual:actuals[i],reason:'Kantar ölçümünde var; Maestro niyetinde içerik karşılığı bulunamadı.'}));
+ const order={durationMismatch:0,planOnly:1,actualOnly:2,review:3,matched:4};
+ findings.sort((a,b)=>(order[a.kind]-order[b.kind])||((a.actual?.timeSeconds??Infinity)-(b.actual?.timeSeconds??Infinity))||((a.plan?.row??Infinity)-(b.plan?.row??Infinity)));
+ render();
+ const planTotal=plans.reduce((n,r)=>n+(r.durationSeconds||0),0),actualTotal=actuals.reduce((n,r)=>n+(r.durationSeconds||0),0),delta=actualTotal-planTotal;
+ const sign=delta>0?'+':delta<0?'−':'';
+ const counts=countKinds();
+ $('#summary').textContent='Maestro: '+plans.length+' niyet · '+formatTotal(planTotal)+'  |  Kantar: '+actuals.length+' ölçüm · '+formatTotal(actualTotal)+'  |  Kantar − Maestro: '+sign+formatTotal(Math.abs(delta))+'  |  İnceleme: '+counts.review;
+ $('#fileDate').textContent=plans.length+' niyet · '+actuals.length+' ölçüm';
+}
+function countKinds(){const counts={matched:0,durationMismatch:0,review:0,planOnly:0,actualOnly:0};for(const item of findings)counts[item.kind]++;return counts}
+function fmt(value){return value==null||value===''?'—':String(value)}
+function spotCell(record){
+ if(!record)return '<span class="muted">—</span>';
+ const main=[record.product,record.campaign].filter(Boolean).join(' · ')||record.material||'Reklam adı yok';
+ const meta=[record.material,record.type].filter(Boolean).join(' · ');
+ return '<div class="spotname">'+escapeHTML(main)+'</div>'+(meta?'<div class="spotmeta">'+escapeHTML(meta)+'</div>':'')+'<div class="spotmeta">Satır '+escapeHTML(record.row)+'</div>';
+}
+function render(){
+ const counts=countKinds();
+ $('#mMatched').textContent=counts.matched;$('#mDuration').textContent=counts.durationMismatch;$('#mPlanOnly').textContent=counts.planOnly;$('#mActualOnly').textContent=counts.actualOnly;
+ $('#rowCount').textContent=findings.length+' kayıt';
+ const names={planOnly:'Yalnızca Maestro',actualOnly:'Yalnızca Kantar',durationMismatch:'Süre farklı',review:'İncele',matched:'Benzer'};
+ const classes={planOnly:'p-red',actualOnly:'p-amber',durationMismatch:'p-amber',review:'p-blue',matched:'p-green'};
+ if(!hasCompared){$('#rows').innerHTML='<tr><td colspan="8"><div class="empty">Dosyaları seçince benzerlik ve farklar burada görünecek.</div></td></tr>';return}
+ $('#rows').innerHTML=findings.length?findings.map(item=>{
+  const diff=item.plan&&item.actual?item.actual.durationSeconds-item.plan.durationSeconds:null;
+  const diffText=diff==null?'—':(diff>0?'+':diff<0?'−':'')+Math.abs(diff)+' sn';
+  return '<tr><td><span class="pill '+classes[item.kind]+'">'+names[item.kind]+'</span></td>'+
+   '<td>'+spotCell(item.plan)+'</td><td class="code">'+escapeHTML(item.plan?durationLabel(item.plan.duration):'—')+'</td>'+
+   '<td>'+spotCell(item.actual)+'</td><td class="code">'+escapeHTML(item.actual?durationLabel(item.actual.duration):'—')+'</td>'+
+   '<td class="code">'+escapeHTML(diffText)+'</td><td class="code">'+escapeHTML(item.actual?fmt(item.actual.time):'—')+'</td><td>'+escapeHTML(item.reason)+'</td></tr>';
+ }).join(''):'<tr><td colspan="8"><div class="empty">Karşılaştırılacak kayıt bulunamadı.</div></td></tr>';
+}
+$('#analyze').addEventListener('click',analyze);
+</script>
+</body>
+</html>

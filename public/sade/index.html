@@ -1,0 +1,80 @@
+﻿<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142f4e">
+<title>Rezervasyon Kontrolü | TV100</title>
+<style>
+:root{color-scheme:light;--navy:#142f4e;--blue:#2583d8;--ink:#112b49;--muted:#61758b;--line:#c5d2df;--paper:#fff;--pale:#f3f7fb;--red:#ed1838;--green:#23815d}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#eaf0f6,#f8fafc 55%,#e8eff7);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}.top{height:58px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:0 20px;box-shadow:0 4px 0 #8eb7de}.brand{font-weight:900;letter-spacing:-2px;font-size:25px}.brand span{color:var(--red)}.divider{height:24px;width:1px;background:#ffffff35}.top-title{font-size:12px;font-weight:700;letter-spacing:.1em}.wrap{width:min(980px,94vw);margin:42px auto}.title{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}.title h1{font-size:24px;line-height:1.2;margin:0;color:#102e4e}.rule{font-size:12px;color:#596f89;background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:3px}.drop{background:#fff;border:2px dashed #3685d2;padding:22px;min-height:120px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;box-shadow:3px 4px 0 #dce5ee}.drop:hover,.drop.drag{background:#f7fbff;border-color:#126bc0}.drop-info strong{display:block;font-size:15px}.drop-info small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.file-name{max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:12px}.btn{border:1px solid #7790aa;border-radius:3px;background:#f4f7fb;color:var(--navy);padding:8px 12px;font:700 12px Arial,sans-serif;cursor:pointer}.btn:hover{background:#e8f2fc;border-color:var(--blue)}.btn.secondary{color:#63778b;background:#fff}.stats{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 12px}.stat{background:#fff;border:1px solid var(--line);padding:13px 16px;box-shadow:2px 3px 0 #e1e8ef}.stat span{display:block;font-size:11px;color:var(--muted);letter-spacing:.05em}.stat strong{display:block;font-size:26px;line-height:1.2;margin-top:3px}.stat.opt strong{color:#1473bd}.stat.pt strong{color:var(--red)}.dates{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.date-chip{background:#e9f2fb;border:1px solid #c7d8e9;color:#244869;padding:6px 9px;font-size:11px;border-radius:3px}.result{display:none;background:#fff;border:1px solid var(--line);box-shadow:3px 4px 0 #dce5ee;overflow:auto}.result-head{padding:11px 14px;border-bottom:1px solid #d8e1ea;display:flex;justify-content:space-between;align-items:center}.result-head strong{font-size:13px}.result-head span{font-size:11px;color:var(--muted)}table{width:100%;border-collapse:collapse;min-width:560px}th{text-align:left;background:#f0f4f8;color:#536a82;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:9px 12px}td{padding:10px 12px;border-top:1px solid #e4eaf0;font-size:12px}tbody tr:first-child td{border-top:0}.tag{display:inline-block;min-width:42px;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px;font-weight:700}.tag.opt{background:#e5f3ff;color:#1767a6}.tag.pt{background:#ffedf0;color:#bd1732}.tag.unknown{background:#fff5df;color:#8e651b}.count{text-align:center;font-weight:700}.tape{font-weight:700;max-width:500px;overflow-wrap:anywhere}.duration{white-space:nowrap;font-weight:700;color:#17714f}.notice{display:none;margin:12px 0;padding:9px 12px;border:1px solid #edd7a2;background:#fff9e9;color:#735518;font-size:12px}.notice.error{border-color:#efb5be;background:#fff1f3;color:#9e1830}.footer{margin:18px 0;text-align:center;color:#8392a3;font-size:10px}
+@media(max-width:650px){.top{height:52px;padding:0 12px;gap:11px}.brand{font-size:22px}.top-title{font-size:10px}.wrap{margin:30px auto}.title{align-items:start;gap:10px;flex-direction:column}.title h1{font-size:21px}.drop{align-items:flex-start;flex-direction:column;padding:17px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:22px}.stat span{font-size:9px}.file-name{max-width:85vw}}
+</style>
+<script src="./xlsx.full.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'"></script>
+</head>
+<body>
+<header class="top"><a href="/" class="brand" style="color:inherit;text-decoration:none">TV<span>100</span></a><div class="divider"></div><div class="top-title">REZERVASYON KONTROLÜ</div><a href="/" style="margin-left:auto;color:#cfe3f7;text-decoration:none;font-size:12px;font-weight:700;border:1px solid #3c5b7c;padding:5px 10px;border-radius:4px">← TV100 Tools</a></header>
+<main class="wrap">
+  <div class="title"><h1>Rezervasyon Kontrolü</h1><div class="rule">PT&nbsp; 18:00–24:00 &nbsp;·&nbsp; Diğer saatler OPT</div></div>
+  <section class="drop" id="drop" tabindex="0" role="button" aria-label="Rezervasyon Excel dosyası seç veya bırak">
+    <div class="drop-info"><strong>Excel dosyasını seç veya buraya bırak</strong><small>XLSX · XLS · CSV</small></div>
+    <div class="actions"><span class="file-name" id="fileName">Dosya seçilmedi</span><button class="btn" id="browse" type="button">Dosya Seç</button><button class="btn secondary" id="clear" type="button" hidden>Temizle</button></div>
+    <input id="file" type="file" accept=".xlsx,.xls,.csv" hidden>
+  </section>
+  <div class="notice" id="notice" role="status"></div>
+  <section class="stats" id="stats"><div class="stat opt"><span>OPT ADEDİ</span><strong id="optTotal">0</strong></div><div class="stat pt"><span>PT ADEDİ</span><strong id="ptTotal">0</strong></div><div class="stat"><span>TOPLAM YAYIN</span><strong id="allTotal">0</strong></div></section>
+  <div class="dates" id="dates"></div>
+  <section class="result" id="result"><div class="result-head"><strong>Kaset listesi</strong><span id="resultCount"></span></div><table><thead><tr><th>Tarih</th><th>Tip</th><th>Adet</th><th>Kaset adı</th><th>Süre</th></tr></thead><tbody id="rows"></tbody></table></section>
+  <footer class="footer">Süreler 25 FPS kuralıyla saniyeye çevrilir · 13 kare ve üzeri yukarı yuvarlanır</footer>
+</main>
+<script>
+(()=>{
+  const input=document.getElementById('file'),drop=document.getElementById('drop'),notice=document.getElementById('notice');
+  const normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const showNotice=(text,error=false)=>{notice.textContent=text;notice.className='notice'+(error?' error':'');notice.style.display='block'};
+  const hideNotice=()=>{notice.textContent='';notice.style.display='none';notice.className='notice'};
+  function findHeader(matrix){
+    const rules={date:h=>h.includes('yayin tarih')||h==='tarih'||h.includes('tarih'),time:h=>h==='saat'||h.includes('yayin saati')||h==='time',type:h=>h.includes('kategori')||h.includes('yayin tipi')||h.includes('spot tipi')||h.includes('opt pt'),tape:h=>h.includes('film adi')||h.includes('kaset adi')||h.includes('spot adi')||h.includes('reklam adi')||h==='film'||h==='kaset',duration:h=>h==='sure'||h.includes('spot sure')||h.includes('kaset sure')||h.includes('saniye')||h==='duration',count:h=>h==='adet'||h.includes('spot adedi')||h.includes('adet sayisi')||h==='miktar'};
+    for(let r=0;r<Math.min(matrix.length,35);r++){const header=(matrix[r]||[]).map(normalize),cols={};for(const [key,test] of Object.entries(rules))cols[key]=header.findIndex(test);if(cols.date>=0&&cols.tape>=0&&cols.duration>=0&&(cols.time>=0||cols.type>=0))return{row:r,cols}}
+    return null;
+  }
+  function dateValue(value){
+    if(value instanceof Date&&!Number.isNaN(value.getTime()))return{key:[value.getFullYear(),String(value.getMonth()+1).padStart(2,'0'),String(value.getDate()).padStart(2,'0')].join('-'),label:value.toLocaleDateString('tr-TR')};
+    if(typeof value==='number'&&window.XLSX){const p=XLSX.SSF.parse_date_code(value);if(p&&p.y)return{key:[p.y,String(p.m).padStart(2,'0'),String(p.d).padStart(2,'0')].join('-'),label:String(p.d).padStart(2,'0')+'.'+String(p.m).padStart(2,'0')+'.'+p.y}}
+    const text=String(value??'').trim();let m=text.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);if(m)return{key:m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'),label:m[1].padStart(2,'0')+'.'+m[2].padStart(2,'0')+'.'+m[3]};m=text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return{key:m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'),label:m[3].padStart(2,'0')+'.'+m[2].padStart(2,'0')+'.'+m[1]};return null;
+  }
+  function timeMinutes(value){
+    if(value instanceof Date)return value.getHours()*60+value.getMinutes();
+    if(typeof value==='number'&&Number.isFinite(value)){if(value>=0&&value<=1)return Math.round(value*1440);if(value>1&&value<=24)return Math.round(value*60);return null}
+    const text=String(value??'').trim();let m=text.match(/^(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?\s*(am|pm)?$/i);if(!m)return null;let h=Number(m[1]),min=Number(m[2]);if(m[4]){if(h===12)h=0;if(m[4].toLowerCase()==='pm')h+=12}if(h===24&&min===0)return 1440;if(h>23||min>59)return null;return h*60+min;
+  }
+  function categoryType(value){const text=normalize(value);if(/(^| )pt( |$)/.test(text))return'PT';if(/(^| )opt( |$)/.test(text))return'OPT';return null}
+  function durationSeconds(value){
+    if(typeof value==='number'&&Number.isFinite(value)){if(value>=1)return value;if(value>=0)return value*86400;return null}
+    const text=String(value??'').trim();if(!text)return null;let m=text.match(/^(\d{1,2}):(\d{2}):(\d{2}):(\d{1,2})$/);if(m)return Number(m[1])*3600+Number(m[2])*60+Number(m[3])+Number(m[4])/25;m=text.match(/^(\d{1,2}):(\d{2}):(\d{2})$/);if(m)return Number(m[1])*3600+Number(m[2])*60+Number(m[3]);m=text.match(/^(\d{1,2}):(\d{1,2})$/);if(m){const a=Number(m[1]),b=Number(m[2]);return b<25?a+b/25:a*60+b}const cleaned=text.replace(/(?:''|[’'\"]|\s*(?:sn|saniye|sec|seconds?)\s*)$/ig,'').replace(',','.').trim();m=cleaned.match(/^(\d+(?:\.\d+)?)$/);return m?Number(m[1]):null;
+  }
+  function broadcastSeconds(seconds){const frames=Math.round(seconds*25),whole=Math.floor(frames/25),remainder=frames%25;return whole+(remainder>=13?1:0)}
+  function parseWorkbook(book){
+    const records=[],warnings=[];let foundHeader=false;
+    for(const sheetName of book.SheetNames){const sheet=book.Sheets[sheetName],matrix=XLSX.utils.sheet_to_json(sheet,{header:1,raw:true,defval:''}),detected=findHeader(matrix);if(!detected)continue;foundHeader=true;const{row,cols}=detected;
+      for(let r=row+1;r<matrix.length;r++){const values=matrix[r]||[],tape=String(cols.tape>=0?values[cols.tape]??'':'').trim();if(!tape)continue;const date=dateValue(cols.date>=0?values[cols.date]:'');const minutes=cols.time>=0?timeMinutes(values[cols.time]):null;const timeType=minutes===null?null:(minutes>=1080&&minutes<1440?'PT':'OPT');const cat=cols.type>=0?categoryType(values[cols.type]):null;const type=timeType||cat||'Bilinmiyor';const rawDuration=cols.duration>=0?values[cols.duration]:'';const seconds=durationSeconds(rawDuration);let count=1;if(cols.count>=0){const n=Number(String(values[cols.count]??'').replace(',','.').replace(/[^0-9.-]/g,''));if(Number.isFinite(n)&&n>0)count=n}
+        if(!date)warnings.push('Satır '+(r+1)+': yayın tarihi okunamadı.');if(seconds===null)warnings.push('Satır '+(r+1)+': süre okunamadı ('+String(rawDuration)+').');if(!timeType&&!cat)warnings.push('Satır '+(r+1)+': OPT/PT türü belirlenemedi.');if(timeType&&cat&&timeType!==cat)warnings.push('Satır '+(r+1)+': kategori '+cat+' diyor, saat kuralı '+timeType+' gösteriyor.');
+        records.push({dateKey:date?.key||'9999-99-99',date:date?.label||'Tarih yok',type,tape,seconds:seconds===null?null:broadcastSeconds(seconds),count,sheet:sheetName});
+      }
+    }
+    if(!foundHeader)throw new Error('Tarih, film/kaset adı, süre ve saat veya kategori başlıklarını bulamadım.');if(!records.length)throw new Error('Başlıkları buldum ama yayın satırı bulamadım.');return{records,warnings};
+  }
+  function render(data){
+    const groups=new Map(),totals={OPT:0,PT:0,'Bilinmiyor':0},byDate=new Map();
+    for(const rec of data.records){const key=[rec.dateKey,rec.type,normalize(rec.tape),rec.seconds??''].join('|');if(!groups.has(key))groups.set(key,{...rec});else groups.get(key).count+=rec.count;totals[rec.type]=(totals[rec.type]||0)+rec.count;if(!byDate.has(rec.dateKey))byDate.set(rec.dateKey,{label:rec.date,opt:0,pt:0,other:0});const d=byDate.get(rec.dateKey);if(rec.type==='OPT')d.opt+=rec.count;else if(rec.type==='PT')d.pt+=rec.count;else d.other+=rec.count}
+    document.getElementById('optTotal').textContent=totals.OPT;document.getElementById('ptTotal').textContent=totals.PT;document.getElementById('allTotal').textContent=Object.values(totals).reduce((a,b)=>a+b,0);document.getElementById('stats').style.display='grid';
+    const dateBox=document.getElementById('dates');dateBox.replaceChildren();for(const d of byDate.values()){const chip=document.createElement('span');chip.className='date-chip';chip.textContent=d.label+' · '+d.opt+' OPT · '+d.pt+' PT'+(d.other?' · '+d.other+' belirsiz':'');dateBox.appendChild(chip)}
+    const body=document.getElementById('rows');body.replaceChildren();const sorted=[...groups.values()].sort((a,b)=>a.dateKey.localeCompare(b.dateKey)||(['OPT','PT','Bilinmiyor'].indexOf(a.type)-['OPT','PT','Bilinmiyor'].indexOf(b.type))||a.tape.localeCompare(b.tape,'tr'));for(const rec of sorted){const tr=body.insertRow();tr.insertCell().textContent=rec.date;const typeCell=tr.insertCell(),tag=document.createElement('span');tag.className='tag '+(rec.type==='OPT'?'opt':rec.type==='PT'?'pt':'unknown');tag.textContent=rec.type;typeCell.appendChild(tag);const count=tr.insertCell();count.className='count';count.textContent=rec.count;const tape=tr.insertCell();tape.className='tape';tape.textContent=rec.tape;const duration=tr.insertCell();duration.className='duration';duration.textContent=rec.seconds===null?'—':rec.seconds+' sn'}
+    document.getElementById('resultCount').textContent=sorted.length+' farklı kaset kaydı';document.getElementById('result').style.display='block';const clear=document.getElementById('clear');clear.hidden=false;
+    if(data.warnings.length)showNotice(data.warnings.slice(0,6).join(' ')+(data.warnings.length>6?' +'+(data.warnings.length-6)+' uyarı':''));else hideNotice();
+  }
+  async function readFile(file){document.getElementById('fileName').textContent=file.name;if(!window.XLSX){showNotice('Excel okuyucu yüklenemedi. İnternet bağlantısını kontrol edin ve sayfayı yenileyin.',true);return}try{const book=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:false});render(parseWorkbook(book))}catch(e){showNotice(e.message||'Excel dosyası okunamadı.',true)}}
+  document.getElementById('browse').addEventListener('click',e=>{e.stopPropagation();input.click()});document.getElementById('clear').addEventListener('click',e=>{e.stopPropagation();input.value='';document.getElementById('fileName').textContent='Dosya seçilmedi';document.getElementById('stats').style.display='none';document.getElementById('dates').replaceChildren();document.getElementById('result').style.display='none';hideNotice()});drop.addEventListener('click',e=>{if(e.target.closest('button'))return;input.click()});drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}});input.addEventListener('change',e=>{if(e.target.files[0])readFile(e.target.files[0])});drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag')});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])});
+})();
+</script>
+</body>
+</html>

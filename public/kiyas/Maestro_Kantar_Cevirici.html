@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maestro → Kantar Benzeri Dosya · TV100</title>
+<script src="../sade/xlsx.full.min.js"></script>
+<style>
+:root{--ink:#172126;--muted:#718087;--line:#e1e7e5;--paper:#f5f8f7;--white:#fff;--teal:#087f72;--teal-pale:#e8f5f2;--blue:#4f6f9c;--blue-pale:#edf2f8;--red:#b3483f;--red-pale:#fff3ee;--shadow:0 10px 35px #1e38300a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'Segoe UI',Tahoma,Arial,sans-serif}.shell{max-width:950px;margin:auto;padding:0 30px 48px}.topbar{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.4px}.logo{width:34px;height:34px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:18px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.2px;margin-top:2px}.local{font-size:11px;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 11px}.hero{padding:35px 0 21px}.eyebrow{color:var(--teal);font-size:10px;letter-spacing:1.5px;font-weight:700;margin-bottom:8px}.hero h1{font-size:27px;letter-spacing:-.8px;margin:0}.hero p{color:var(--muted);font-size:13px;line-height:1.6;max-width:720px;margin:9px 0 0}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:var(--shadow)}.upload{display:flex;align-items:center;gap:14px;min-height:83px}.fileicon{width:42px;height:42px;border-radius:11px;background:var(--teal-pale);color:var(--teal);display:grid;place-items:center;font-size:19px;flex:none}.fileinfo{flex:1;min-width:0}.fileinfo strong{display:block;font-size:13px}.filename{font-size:11px;color:var(--muted);display:block;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick,.convert{border:0;border-radius:8px;padding:10px 14px;font:700 11px 'Segoe UI';cursor:pointer;white-space:nowrap}.pick{border:1px solid var(--line);background:#fff;color:var(--ink)}.pick:hover{border-color:var(--teal);color:var(--teal)}.convert{background:var(--teal);color:white;box-shadow:0 3px 10px #087f7226}.convert:hover{background:#066c62}.convert:disabled{opacity:.4;cursor:not-allowed}input{display:none}.status{display:none;margin-top:15px;padding:11px 13px;border-radius:8px;background:#f5f8f7;color:#38534e;font-size:11px;line-height:1.5}.status.error{background:var(--red-pale);color:var(--red)}.mapping{margin-top:17px}.mapping h2{font-size:13px;margin:0 0 10px}.mapping-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.map{border:1px solid #edf0ef;border-radius:8px;padding:10px 11px}.map b{display:block;font-size:10px;color:var(--teal);margin-bottom:4px;letter-spacing:.3px}.map span{font-size:11px;color:#536066}.note{margin-top:13px;padding:12px 13px;border-left:3px solid #d49b46;background:#fff9ec;color:#725a31;font-size:11px;line-height:1.6}.foot{margin-top:18px;text-align:center;color:#879294;font-size:10px}@media(max-width:650px){.shell{padding:0 15px 30px}.hero h1{font-size:23px}.upload{align-items:flex-start;flex-wrap:wrap}.fileinfo{min-width:calc(100% - 60px)}.pick,.convert{margin-left:56px}.mapping-grid{grid-template-columns:1fr}.topbar{height:60px}.local{font-size:9px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="topbar"><div class="brand"><div class="logo">↗</div><div>KIYAS<small>MAESTRO DÖNÜŞTÜRÜCÜ</small></div></div><span class="local">Dosya bu bilgisayarda işlenir</span></header>
+<section class="hero"><div class="eyebrow">MAESTRO PLANINI DIŞA AKTAR</div><h1>Kantar tablosuna benzer dosya oluştur</h1><p>Maestro yayın planındaki ürün, materyal, program, OPT/PT kategorisi ve süreyi Kantar raporundaki sütun düzenine taşır. İndirilen dosyayı KIYAS ekranında Maestro dosyası olarak da kullanabilirsin.</p></section>
+<section class="card">
+  <div class="upload"><div class="fileicon">▤</div><div class="fileinfo"><strong>Maestro Excel dosyası</strong><span class="filename" id="fileName">Dosya seçilmedi</span></div><label class="pick" for="file">Dosya seç</label><input id="file" type="file" accept=".xlsx,.xls,.csv"></div>
+  <div id="status" class="status" role="status"></div>
+  <div class="mapping"><h2>Dönüşüm eşlemesi</h2><div class="mapping-grid">
+    <div class="map"><b>U.FIRMA GRUBU</b><span>Maestro · Ürün Adı</span></div>
+    <div class="map"><b>VERSIYON</b><span>Maestro · Materyal Adı</span></div>
+    <div class="map"><b>PROGRAM / KUSAK ISIM</b><span>Program başlığı / Maestro · Saat (OPT/PT)</span></div>
+    <div class="map"><b>SPOT TIPI D. / SURE</b><span>Maestro · Tip / saniye cinsinden süre</span></div>
+  </div></div>
+  <div class="note"><strong>BAŞLANGIÇ saati</strong> boş kalır; Maestro planı ölçülmüş yayın saatini vermiyor. Rapor tarihi dosyadaki başlıktan okunabilirse aktarılır. Slogan ve ajans alanları Maestro örneğinde bulunmadığı için boş bırakılır.</div>
+  <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="convert" id="convert" disabled>Kantar benzeri Excel'i indir&nbsp; ↗</button></div>
+</section>
+<footer class="foot">KIYAS · Dönüştürme yerel olarak yapılır; kaynak dosya değiştirilmez.</footer>
+</main>
+<script>
+(()=>{
+  const input=document.getElementById('file'),nameNode=document.getElementById('fileName'),status=document.getElementById('status'),button=document.getElementById('convert');
+  let source=null;
+  const norm=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLocaleLowerCase('tr').replace(/[^a-z0-9]/g,'');
+  const show=(message,error=false)=>{status.textContent=message;status.className='status'+(error?' error':'');status.style.display='block'};
+  function findHeader(grid){
+    for(let r=0;r<Math.min(grid.length,40);r++){
+      const h=(grid[r]||[]).map(norm),find=keys=>h.findIndex(x=>keys.some(k=>x===k||x.includes(k)));
+      const c={slot:find(['saat']),program:find(['program']),product:find(['urunadi','reklamveren','marka']),material:find(['materyaladi','spotadi','kasetadi','materyal']),type:find(['tip']),duration:find(['sure','duration']),id:find(['vpmsid','spotid','reklamid'])};
+      if(c.slot>=0&&c.duration>=0&&(c.product>=0||c.material>=0))return{row:r,c};
+    }
+    return null;
+  }
+  function dateFromText(value){
+    const months={ocak:1,subat:2,mart:3,nisan:4,mayis:5,haziran:6,temmuz:7,agustos:8,eylul:9,ekim:10,kasim:11,aralik:12};
+    const text=norm(value),m=text.match(/(\d{1,2})(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)(\d{4})/);
+    if(m)return{y:Number(m[3]),m:months[m[2]],d:Number(m[1])};
+    const numeric=String(value??'').trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+    if(numeric)return{d:Number(numeric[1]),m:Number(numeric[2]),y:Number(numeric[3])};
+    const iso=String(value??'').trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if(iso)return{y:Number(iso[1]),m:Number(iso[2]),d:Number(iso[3])};
+    return null;
+  }
+  function findReportDate(grid,fileName){
+    for(const row of (grid||[]).slice(0,6))for(const value of row||[]){const parsed=dateFromText(value);if(parsed)return parsed}
+    return dateFromText(fileName);
+  }
+  function seconds(value){
+    if(value==null||value==='')return null;
+    if(typeof value==='number'&&Number.isFinite(value))return value>0&&value<1?value*86400:value>0?value:null;
+    const text=String(value).trim();let m=text.match(/^(\d{1,2}):(\d{2}):(\d{2}):(\d{1,2})$/);if(m)return Number(m[1])*3600+Number(m[2])*60+Number(m[3])+Number(m[4])/25;
+    m=text.match(/^(\d{1,3}):(\d{1,2}):(\d{1,2})$/);if(m)return Number(m[1])*3600+Number(m[2])*60+Number(m[3]);
+    const clean=text.replace(/(?:''|[’'\"]|\s*(?:sn|saniye|sec|seconds?)\s*)$/ig,'').replace(',','.').trim();m=clean.match(/^(\d+(?:\.\d+)?)$/);return m&&Number(m[1])>0?Number(m[1]):null;
+  }
+  function clockCategory(value){const text=norm(value);return text==='opt'?'Opt':text==='pt'?'PT':''}
+  function convert(book,fileName){
+    const records=[],notes=[],fallbackDate=[];
+    for(const sheetName of book.SheetNames){
+      const grid=XLSX.utils.sheet_to_json(book.Sheets[sheetName],{header:1,raw:true,defval:null});
+      const detected=findHeader(grid);if(!detected)continue;
+      const date=findReportDate(grid,fileName);if(date&&!fallbackDate.length)fallbackDate.push(date);
+      const {row,c}=detected;let activeProgram='';
+      for(let i=row+1;i<grid.length;i++){
+        const cells=grid[i]||[],product=c.product>=0?String(cells[c.product]??'').trim():'',material=c.material>=0?String(cells[c.material]??'').trim():'',slot=c.slot>=0?cells[c.slot]:null,type=c.type>=0?String(cells[c.type]??'').trim():'',rawDuration=c.duration>=0?cells[c.duration]:null;
+        const rawProgram=c.program>=0?String(cells[c.program]??'').trim():'';
+        const materialTag=norm(material),isProgramHeader=slot!=null&&!product&&!/\(\d/.test(rawProgram)&&(!material||/^(program|reklamkusagi|kusak)/.test(materialTag));
+        if(isProgramHeader){if(rawProgram)activeProgram=rawProgram;continue}
+        if(!product&&!material)continue;
+        const duration=seconds(rawDuration);if(duration==null){notes.push('Sayfa '+sheetName+', satır '+(i+1)+': süre okunamadı; kayıt aktarılmadı.');continue}
+        const category=clockCategory(slot);
+        records.push({
+          'REF':records.length+1,'MEDYA':'TV100','TARIH':date?new Date(date.y,date.m-1,date.d):null,'BASLANGIC':'',
+          'PROGRAM':activeProgram||(/\(\d/.test(rawProgram)?'':rawProgram),'KUSAK ISIM':category,'SPOT TIPI D.':type,
+          'U.FIRMA GRUBU':product,'REKLAM SLOGANI':'','VERSIYON':material,'KREATIF AJANS':'','MEDYA AJANSI':'','SURE':Math.round(duration*1000)/1000
+        });
+      }
+    }
+    if(!records.length)throw new Error('Maestro reklam satırı bulunamadı. Ürün Adı, Materyal Adı, Saat ve Süre başlıklarını içeren bir plan seçin.');
+    return{records,notes,date:fallbackDate[0]||null};
+  }
+  input.addEventListener('change',async()=>{
+    const file=input.files?.[0];input.value='';if(!file)return;source=null;button.disabled=true;nameNode.textContent='Okunuyor…';status.style.display='none';
+    try{
+      if(typeof XLSX==='undefined')throw new Error('Excel okuyucusu yüklenemedi. Dosyayı ALPHA klasöründeki uygulamadan açıp yeniden deneyin.');
+      const data=await file.arrayBuffer();let workbook;
+      if(/\.csv$/i.test(file.name)){workbook=XLSX.read(new TextDecoder('utf-8').decode(new Uint8Array(data)),{type:'string'});}else{workbook=XLSX.read(data,{type:'array',cellDates:false});}
+      source={fileName:file.name,result:convert(workbook,file.name)};nameNode.textContent=file.name;button.disabled=false;
+      const date=source.result.date?String(source.result.date.d).padStart(2,'0')+'.'+String(source.result.date.m).padStart(2,'0')+'.'+source.result.date.y:'tarih bulunamadı';
+      show(source.result.records.length+' reklam satırı hazır · '+date+(source.result.notes.length?' · '+source.result.notes.length+' satırda süre okunamadı':'')+'.');
+    }catch(error){nameNode.textContent='Dosya okunamadı';show(error?.message||'Dosya okunamadı.',true)}
+  });
+  button.addEventListener('click',()=>{
+    if(!source)return;
+    const headers=['REF','MEDYA','TARIH','BASLANGIC','PROGRAM','KUSAK ISIM','SPOT TIPI D.','U.FIRMA GRUBU','REKLAM SLOGANI','VERSIYON','KREATIF AJANS','MEDYA AJANSI','SURE'];
+    const ws=XLSX.utils.json_to_sheet(source.result.records,{header:headers});
+    for(let r=2;r<=source.result.records.length+1;r++)if(ws['C'+r])ws['C'+r].z='dd.mm.yyyy';
+    ws['!cols']=[{wch:8},{wch:10},{wch:13},{wch:13},{wch:28},{wch:15},{wch:20},{wch:34},{wch:34},{wch:58},{wch:20},{wch:20},{wch:10}];
+    const notes=[['DÖNÜŞÜM BİLGİSİ','AÇIKLAMA'],['Kaynak dosya',source.fileName],['Aktarılan reklam satırı',source.result.records.length],['BAŞLANGIÇ','Boş bırakıldı; Maestro planında ölçülmüş yayın saati bulunmuyor.'],['PROGRAM','Maestro program bölüm başlığından alındı.'],['KUSAK ISIM','Maestro Saat alanında OPT/PT varsa aktarıldı.'],['SPOT TIPI D.','Maestro Tip değeri ham haliyle korundu.'],['U.FIRMA GRUBU','Maestro Ürün Adı alanından aktarıldı.'],['VERSIYON','Maestro Materyal Adı alanından aktarıldı.'],['REKLAM SLOGANI / AJANSLAR','Kaynak Maestro planında bu alanlar bulunmadığı için boş bırakıldı.'],...source.result.notes.map(n=>['Uyarı',n])];
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Kantar Benzeri');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(notes),'Donusum Notu');
+    const base=source.fileName.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]+/g,'_');XLSX.writeFile(wb,base+'_Kantar_Benzeri.xlsx');
+  });
+})();
+</script>
+</body>
+</html>
