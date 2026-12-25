@@ -167,6 +167,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
   gap: 8px;
   padding: 13px 14px 9px;
   border-bottom: 1.5px dashed #d7be63;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.pad-head:active { cursor: grabbing; }
+.framer-pad.is-dragging {
+  transform: rotate(0deg) scale(1.01);
+  box-shadow: 0 22px 48px rgba(0,0,0,.55), 0 4px 12px rgba(0,0,0,.28);
+  transition: none;
 }
 .pad-head strong {
   font-size: 12.5px;
@@ -431,9 +440,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
   <div class="stand"></div><div class="base"></div>
   <div class="console" aria-hidden="true"><div class="console-top"></div><div class="console-apron"><svg class="carving" viewBox="0 0 900 50" preserveAspectRatio="none"><g fill="none" stroke="#e1b777" stroke-width="1.25"><path d="M10 25h150c18 0 21-14 40-14 16 0 17 23 34 23 17 0 19-20 35-20 15 0 18 18 34 18 15 0 18-14 31-14 14 0 18 14 32 14h64"/><path d="M890 25H740c-18 0-21-14-40-14-16 0-17 23-34 23-17 0-19-20-35-20-15 0-18 18-34 18-15 0-18-14-31-14-14 0-18 14-32 14h-64"/><path d="M18 12h120m-120 26h120M882 12H762m120 26H762"/><path d="M450 7c-8 9-8 27 0 36 8-9 8-27 0-36zM442 25c-10-8-19-8-25 0 6 8 15 8 25 0zm16 0c10-8 19-8 25 0-6 8-15 8-25 0z"/><path d="M408 25c8-13 18-13 27 0-9 13-19 13-27 0zm84 0c-8-13-18-13-27 0 9 13 19 13 27 0z"/><circle cx="450" cy="25" r="4"/><path d="M200 11c8 4 10 12 0 17-10-5-8-13 0-17zm0 17c8 4 10 12 0 17-10-5-8-13 0-17zM700 11c-8 4-10 12 0 17-10-5-8-13 0-17zm0 17c8 4 10 12 0 17-10-5-8-13 0-17z"/></g></svg></div><div class="console-leg left"></div><div class="console-leg right"></div><div class="console-crossbar"></div></div>
 </main>
-<aside class="framer-pad" id="framerPad" aria-label="Framer video notları" hidden>
-  <div class="pad-head">
-    <strong>Framer Notları (<span id="padCount">0</span>)</strong>
+<aside class="framer-pad" id="framerPad" aria-label="Sonuçlar" hidden>
+  <div class="pad-head" id="padHead" title="Sürükleyip taşıyabilirsiniz">
+    <strong>Sonuçlar (<span id="padCount">0</span>)</strong>
     <button type="button" class="pad-clear" id="padClear">Temizle</button>
   </div>
   <div class="pad-list" id="padList"></div>
@@ -566,7 +575,7 @@ function renderFramerPad() {
     if (n.error) {
       return `<div class="pad-item is-err"><button type="button" class="pad-del" data-del="${n.id}" title="Sil">×</button><div class="pad-name">${escHtml(n.name)}</div><div class="pad-metrics" style="color:#991b1b">${escHtml(n.error)}</div></div>`;
     }
-    return `<div class="pad-item"><button type="button" class="pad-del" data-del="${n.id}" title="Sil">×</button><div class="pad-name">${escHtml(n.name)}</div><div class="pad-metrics"><span class="pad-frames">${n.secs} sn ${n.remFrames} kare</span><span class="pad-sec">Yayın: ${n.rounded} sn</span><span class="pad-res">${escHtml(n.res)}</span></div></div>`;
+    return `<div class="pad-item"><button type="button" class="pad-del" data-del="${n.id}" title="Sil">×</button><div class="pad-name">${escHtml(n.name)}</div><div class="pad-metrics"><span class="pad-sec">Yayın: ${n.rounded} sn</span><span class="pad-frames">${n.secs} sn ${n.remFrames} kare</span><span class="pad-res">${escHtml(n.res)}</span></div></div>`;
   }).join('');
 }
 
@@ -581,6 +590,39 @@ document.getElementById('padClear').addEventListener('click', () => {
   renderFramerPad();
   views.framer.status.textContent = '';
 });
+
+// Drag sticky note from its top header
+const padHead = document.getElementById('padHead');
+let dragState = null;
+padHead.addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) return;
+  const rect = framerPad.getBoundingClientRect();
+  framerPad.style.position = 'fixed';
+  framerPad.style.left = rect.left + 'px';
+  framerPad.style.top = rect.top + 'px';
+  framerPad.style.right = 'auto';
+  framerPad.style.margin = '0';
+  framerPad.classList.add('is-dragging');
+  dragState = { id: e.pointerId, offsetX: e.clientX - rect.left, offsetY: e.clientY - rect.top };
+  padHead.setPointerCapture(e.pointerId);
+});
+padHead.addEventListener('pointermove', e => {
+  if (!dragState || e.pointerId !== dragState.id) return;
+  const maxX = Math.max(8, window.innerWidth - framerPad.offsetWidth - 8);
+  const maxY = Math.max(8, window.innerHeight - 60);
+  const x = Math.min(maxX, Math.max(8, e.clientX - dragState.offsetX));
+  const y = Math.min(maxY, Math.max(8, e.clientY - dragState.offsetY));
+  framerPad.style.left = x + 'px';
+  framerPad.style.top = y + 'px';
+});
+const endDrag = e => {
+  if (!dragState || e.pointerId !== dragState.id) return;
+  framerPad.classList.remove('is-dragging');
+  try { padHead.releasePointerCapture(e.pointerId); } catch {}
+  dragState = null;
+};
+padHead.addEventListener('pointerup', endDrag);
+padHead.addEventListener('pointercancel', endDrag);
 
 async function handleFramerFiles(fileList) {
   const files = [...fileList];
