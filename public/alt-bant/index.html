@@ -226,7 +226,7 @@ async function loadFFmpeg() {
   if (ffmpegInstance) return ffmpegInstance;
   setStatus('FFmpeg.wasm motoru yükleniyor (ilk seferde ~30 MB)…');
   setProgress(5);
-  const { FFmpeg } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
+  const { FFmpeg } = await import('./vendor/index.js');
   const ffmpeg = new FFmpeg();
   const base = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
   const coreURL = await fetchBlobUrl(`${base}/ffmpeg-core.js`, 'text/javascript');
@@ -272,25 +272,31 @@ async function convert() {
 
     let phaseStart = 35;
     let phaseSpan = includeMov ? 35 : 62;
+    const logs = [];
+    const onLog = ({ message }) => { if (message) logs.push(message); if (logs.length > 40) logs.shift(); };
     const onProgress = ({ progress }) => {
       if (Number.isFinite(progress) && progress >= 0) {
         const pct = phaseStart + Math.round(phaseSpan * Math.min(1, progress));
         setProgress(pct);
       }
     };
+    ffmpeg.on('log', onLog);
     ffmpeg.on('progress', onProgress);
 
     try {
       setStatus('MP4 (25 FPS · H.264) oluşturuluyor…');
-      const filter = `color=c=black:s=${width}x${height}:r=25[bg];[0:v]format=rgba[fg];[bg][fg]overlay=shortest=1:format=auto,format=yuv420p[v]`;
-      await ffmpeg.exec([
+      const evenW = width % 2 === 0 ? width : width + 1;
+      const evenH = height % 2 === 0 ? height : height + 1;
+      const filter = `color=c=black:s=${evenW}x${evenH}:r=25[bg];[0:v]format=rgba[fg];[bg][fg]overlay=shortest=1:format=auto,format=yuv420p[v]`;
+      const rcMp4 = await ffmpeg.exec([
         '-y', '-framerate', '25', '-start_number', '0', '-i', 'frame_%010d.tga',
         '-filter_complex', filter, '-map', '[v]', '-an',
         '-frames:v', String(count),
-        '-c:v', 'libx264', '-preset', 'fast', '-crf', '18',
+        '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '18',
         '-pix_fmt', 'yuv420p', '-r', '25', '-movflags', '+faststart',
         'output.mp4'
       ]);
+      if (rcMp4 !== 0) throw new Error('MP4 oluşturulamadı: ' + logs.slice(-3).join(' '));
 
       const mp4Data = await ffmpeg.readFile('output.mp4');
       const mp4Blob = new Blob([mp4Data.buffer], { type: 'video/mp4' });
@@ -303,13 +309,14 @@ async function convert() {
         phaseStart = 70;
         phaseSpan = 28;
         setStatus('Şeffaf MOV (ProRes 4444) oluşturuluyor…');
-        await ffmpeg.exec([
+        const rcMov = await ffmpeg.exec([
           '-y', '-framerate', '25', '-start_number', '0', '-i', 'frame_%010d.tga',
           '-an', '-frames:v', String(count),
           '-c:v', 'prores_ks', '-profile:v', '4',
           '-pix_fmt', 'yuva444p10le', '-r', '25',
           'output_alpha.mov'
         ]);
+        if (rcMov !== 0) throw new Error('Şeffaf MOV oluşturulamadı: ' + logs.slice(-3).join(' '));
         const movData = await ffmpeg.readFile('output_alpha.mov');
         const movBlob = new Blob([movData.buffer], { type: 'video/quicktime' });
         const movUrl = URL.createObjectURL(movBlob);
@@ -327,6 +334,7 @@ async function convert() {
       ).join('');
       setStatus('Dönüşüm tamamlandı.');
     } finally {
+      ffmpeg.off('log', onLog);
       ffmpeg.off('progress', onProgress);
       for (const f of written) await ffmpeg.deleteFile(f).catch(() => {});
     }
