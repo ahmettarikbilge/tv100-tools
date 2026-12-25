@@ -31,10 +31,26 @@
   <section class="tablebox" id="tablebox"><div class="table-head"><h2>Sonuç</h2><span>25 fps · SS:FF</span></div><table><thead><tr><th>Dosya</th><th>Çözünürlük</th><th>Kaynak FPS</th><th>Yayın süresi</th><th>Tam saniye</th><th></th></tr></thead><tbody id="rows"></tbody></table></section>
   <footer class="footer">Framer &nbsp;·&nbsp; Ahmet Tarık Bilge © 2026</footer>
 </main><div class="toast" id="toast"></div>
-<script>
+<script type="module">
+import mediaInfoFactory from './vendor/mediainfo.min.js';
 (()=>{
   const TARGET=25, filesInput=document.getElementById('files'), drop=document.getElementById('drop'), rows=document.getElementById('rows'), summary=document.getElementById('summary'), tablebox=document.getElementById('tablebox');
-  const records=new Map(); let toastTimer;
+  const records=new Map(); let toastTimer; let miPromise=null;
+  function getMediaInfo(){if(!miPromise)miPromise=mediaInfoFactory({format:'object',locateFile:()=>'./vendor/MediaInfoModule.wasm'});return miPromise}
+  async function mediaInfoProbe(file){
+    const mi=await getMediaInfo();
+    const res=await mi.analyzeData(()=>file.size,async(chunkSize,offset)=>new Uint8Array(await file.slice(offset,offset+chunkSize).arrayBuffer()));
+    const tracks=res?.media?.track||[];
+    const video=tracks.find(t=>t['@type']==='Video');
+    const general=tracks.find(t=>t['@type']==='General');
+    const dur=Number(video?.Duration??general?.Duration);
+    if(!video&&(!Number.isFinite(dur)||dur<=0))throw new Error('Dosyada okunabilir video akışı bulunamadı.');
+    const fps=Number(video?.FrameRate??video?.FrameRate_Original??video?.FrameRate_Nominal)||null;
+    const frames=Number(video?.FrameCount)||null;
+    const finalDur=Number.isFinite(dur)&&dur>0?dur:(frames&&fps?frames/fps:NaN);
+    if(!Number.isFinite(finalDur)||finalDur<=0)throw new Error('Video süresi okunamadı.');
+    return{width:Number(video?.Width)||null,height:Number(video?.Height)||null,duration:finalDur,fps,frames,vfr:String(video?.FrameRate_Mode||'').toUpperCase()==='VFR'};
+  }
   const u32=(v,o)=>v.getUint32(o,false); const u64=(v,o)=>{const hi=v.getUint32(o,false),lo=v.getUint32(o+4,false);return hi*4294967296+lo};
   function boxes(v,start,end){const out=[];let p=start;while(p+8<=end){let size=u32(v,p),type='';for(let i=0;i<4;i++)type+=String.fromCharCode(v.getUint8(p+4+i));let head=8;if(size===1){if(p+16>end)break;size=u64(v,p+8);head=16}else if(size===0)size=end-p;if(!Number.isFinite(size)||size<head||p+size>end)break;out.push({type,start:p,data:p+head,end:p+size,size});p+=size}return out}
   function child(list,type){return list.find(x=>x.type===type)}
@@ -55,7 +71,7 @@
   }
   async function browserFallback(file){return new Promise((resolve,reject)=>{const video=document.createElement('video'),url=URL.createObjectURL(file);video.preload='metadata';video.onloadedmetadata=()=>{const x={width:video.videoWidth,height:video.videoHeight,duration:video.duration,fps:null};URL.revokeObjectURL(url);resolve(x)};video.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Tarayıcı dosyayı açamadı. AVI/MPG/MXF ve benzeri formatlar için Framer başlatıcısını kullanın.'))};video.src=url})}
   async function ffprobeLocal(file){const response=await fetch('/probe?name='+encodeURIComponent(file.name),{method:'POST',headers:{'X-Framer-ATB':'local'},body:file});const data=await response.json();if(!response.ok||data.error)throw new Error(data.error||'FFprobe dosyayı okuyamadı.');const streams=data.streams||[],stream=streams.find(s=>s.codec_type==='video')||streams[0];if(!stream||!Number.isFinite(Number(data.format?.duration)))throw new Error('Dosyada okunabilir video akışı bulunamadı.');const rate=x=>{if(!x)return null;const p=String(x).split('/').map(Number);return p.length===2&&p[1]?p[0]/p[1]:Number(x)||null};const avg=rate(stream.avg_frame_rate),nom=rate(stream.r_frame_rate);return{width:stream.width,height:stream.height,duration:Number(data.format.duration),fps:avg||nom,frames:Number(stream.nb_frames)||null,vfr:!!(avg&&nom&&Math.abs(avg-nom)>.08)}}
-  async function addFiles(list){const selected=[...list];for(const file of selected){const key=[file.name,file.size,file.lastModified].join('|');if(records.has(key))continue;try{let meta=null;if(location.protocol!=='file:'&&(location.hostname==='127.0.0.1'||location.hostname==='localhost'))meta=await ffprobeLocal(file);if(!meta&&/\.(mp4|m4v|mov|qt)$/i.test(file.name)){try{meta=parseMp4(await file.arrayBuffer())}catch{meta=null}}if(!meta||!Number.isFinite(meta.duration)||meta.duration<=0){const fallback=await browserFallback(file);meta={...fallback,frames:0}}const fps=meta.fps||null;const vfr=meta.vfr||!!(fps&&meta.frames&&Math.abs(meta.frames/meta.duration-fps)>.08);records.set(key,{name:file.name,duration:meta.duration,width:meta.width,height:meta.height,fps,vfr,frames:meta.frames})}catch(e){records.set(key,{name:file.name,duration:0,error:e.message})}}
+  async function addFiles(list){const selected=[...list];for(const file of selected){const key=[file.name,file.size,file.lastModified].join('|');if(records.has(key))continue;try{let meta=null;try{meta=await mediaInfoProbe(file)}catch{meta=null}if(!meta&&/\.(mp4|m4v|mov|qt)$/i.test(file.name)){try{meta=parseMp4(await file.arrayBuffer())}catch{meta=null}}if(!meta||!Number.isFinite(meta.duration)||meta.duration<=0){const fallback=await browserFallback(file);meta={...fallback,frames:0}}const fps=meta.fps||null;const vfr=meta.vfr||!!(fps&&meta.frames&&Math.abs(meta.frames/meta.duration-fps)>.08);records.set(key,{name:file.name,duration:meta.duration,width:meta.width,height:meta.height,fps,vfr,frames:meta.frames})}catch(e){records.set(key,{name:file.name,duration:0,error:e.message})}}
     document.getElementById('fileLabel').textContent=records.size?`${records.size} dosya seçildi`:'Dosya seçilmedi';render();filesInput.value='';if(selected.length)toast(`${selected.length} dosya incelendi`)}
   document.getElementById('browse').addEventListener('click',e=>{e.stopPropagation();filesInput.click()});document.getElementById('clear').addEventListener('click',e=>{e.stopPropagation();records.clear();filesInput.value='';document.getElementById('fileLabel').textContent='Dosya seçilmedi';render()});drop.addEventListener('click',e=>{if(e.target.closest('button'))return;filesInput.click()});drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();filesInput.click()}});filesInput.addEventListener('change',e=>addFiles(e.target.files));drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag')});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');addFiles(e.dataTransfer.files)});
 })();
