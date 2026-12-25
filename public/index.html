@@ -129,6 +129,141 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
 .tv-check input { accent-color: var(--cyan); }
 .tv-status { font-size: 11px; color: #7ae5b8; min-height: 16px; }
 
+/* Framer Sticky Note Pad (Sağ köşe post-it) */
+.framer-pad {
+  position: fixed;
+  top: 74px;
+  right: 20px;
+  width: 300px;
+  max-height: calc(100vh - 96px);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(175deg, #fff8cc 0%, #fef0a6 100%);
+  color: #2b2310;
+  border: 1px solid #e5cf72;
+  border-radius: 3px 3px 14px 3px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.7);
+  transform: rotate(.6deg);
+  z-index: 30;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+.framer-pad::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 78px;
+  height: 18px;
+  background: rgba(255,255,255,.45);
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 2px 4px rgba(0,0,0,.12);
+  pointer-events: none;
+}
+.pad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 14px 9px;
+  border-bottom: 1.5px dashed #d7be63;
+}
+.pad-head strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: #3d2f0e;
+  text-transform: uppercase;
+}
+.pad-clear {
+  border: 1px solid #ccb252;
+  background: rgba(255,255,255,.55);
+  color: #5b4718;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pad-clear:hover { background: #fff; color: #b91c1c; border-color: #d97777; }
+.pad-list {
+  overflow-y: auto;
+  padding: 8px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pad-item {
+  position: relative;
+  padding: 9px 24px 9px 10px;
+  background: rgba(255,255,255,.52);
+  border-left: 3px solid #c94a58;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(61,47,14,.08);
+}
+.pad-item.is-err { border-left-color: #b91c1c; background: rgba(254,226,226,.7); }
+.pad-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f190c;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  margin-bottom: 5px;
+}
+.pad-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+.pad-sec {
+  background: #2b3f66;
+  color: #fff;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.pad-frames {
+  background: rgba(43,63,102,.12);
+  color: #243658;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+}
+.pad-res {
+  color: #5b4a20;
+  font-weight: 600;
+  font-size: 10.5px;
+}
+.pad-del {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: transparent;
+  color: #8a7335;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.pad-del:hover { background: rgba(185,28,28,.12); color: #b91c1c; }
+@media (max-width: 1280px) {
+  .framer-pad {
+    position: static;
+    width: min(900px, 94vw);
+    max-height: none;
+    margin: 14px auto 26px;
+    transform: none;
+  }
+}
+
 @media (max-width: 760px) {
   .tv { grid-template-columns: minmax(0,1fr) 64px; gap: 12px; padding: 18px; }
   .stage { padding-top: 40px; }
@@ -250,7 +385,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
         <section class="tv-app" id="view-framer" hidden>
           <div class="tv-app-bar">
             <span class="tv-app-title">Framer · 25 FPS Video Süresi</span>
-            <span class="tv-app-badge">Sonuç yeni sekmede açılır</span>
+            <span class="tv-app-badge">Sonuçlar sağdaki not kağıdına eklenir</span>
           </div>
           <label class="tv-drop" data-drop="framer">
             <strong>Videoları buraya bırak (boyut sınırı yok)</strong>
@@ -260,7 +395,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
           </label>
           <div class="tv-subrow">
             <span class="tv-status" id="st-framer"></span>
-            <a class="tv-link-btn" href="/framer/" target="_blank" rel="noopener">Boş sayfada aç ↗</a>
           </div>
         </section>
 
@@ -297,7 +431,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
   <div class="stand"></div><div class="base"></div>
   <div class="console" aria-hidden="true"><div class="console-top"></div><div class="console-apron"><svg class="carving" viewBox="0 0 900 50" preserveAspectRatio="none"><g fill="none" stroke="#e1b777" stroke-width="1.25"><path d="M10 25h150c18 0 21-14 40-14 16 0 17 23 34 23 17 0 19-20 35-20 15 0 18 18 34 18 15 0 18-14 31-14 14 0 18 14 32 14h64"/><path d="M890 25H740c-18 0-21-14-40-14-16 0-17 23-34 23-17 0-19-20-35-20-15 0-18 18-34 18-15 0-18-14-31-14-14 0-18 14-32 14h-64"/><path d="M18 12h120m-120 26h120M882 12H762m120 26H762"/><path d="M450 7c-8 9-8 27 0 36 8-9 8-27 0-36zM442 25c-10-8-19-8-25 0 6 8 15 8 25 0zm16 0c10-8 19-8 25 0-6 8-15 8-25 0z"/><path d="M408 25c8-13 18-13 27 0-9 13-19 13-27 0zm84 0c-8-13-18-13-27 0 9 13 19 13 27 0z"/><circle cx="450" cy="25" r="4"/><path d="M200 11c8 4 10 12 0 17-10-5-8-13 0-17zm0 17c8 4 10 12 0 17-10-5-8-13 0-17zM700 11c-8 4-10 12 0 17-10-5-8-13 0-17zm0 17c8 4 10 12 0 17-10-5-8-13 0-17z"/></g></svg></div><div class="console-leg left"></div><div class="console-leg right"></div><div class="console-crossbar"></div></div>
 </main>
-<script>
+<aside class="framer-pad" id="framerPad" aria-label="Framer video notları" hidden>
+  <div class="pad-head">
+    <strong>Framer Notları (<span id="padCount">0</span>)</strong>
+    <button type="button" class="pad-clear" id="padClear">Temizle</button>
+  </div>
+  <div class="pad-list" id="padList"></div>
+</aside>
+<script type="module">
+import mediaInfoFactory from '/framer/vendor/mediainfo.min.js';
 const clock = document.getElementById('clock');
 function updateClock() {
   const d = new Date();
@@ -377,13 +519,99 @@ function launchInNewTab(toolKey, filesOrPromise, options = {}) {
   });
 }
 
+// Inline Framer (MediaInfo.wasm + Sticky Note Pad — no new tab!)
+const TARGET_FPS = 25;
+let miPromise = null;
+const framerNotes = [];
+const framerPad = document.getElementById('framerPad');
+const padList = document.getElementById('padList');
+const padCount = document.getElementById('padCount');
+const escHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function getMediaInfo() {
+  if (!miPromise) miPromise = mediaInfoFactory({ format: 'object', locateFile: () => '/framer/vendor/MediaInfoModule.wasm' });
+  return miPromise;
+}
+
+async function probeVideoMeta(file) {
+  try {
+    const mi = await getMediaInfo();
+    const res = await mi.analyzeData(() => file.size, async (chunkSize, offset) =>
+      new Uint8Array(await file.slice(offset, offset + chunkSize).arrayBuffer())
+    );
+    const tracks = res?.media?.track || [];
+    const video = tracks.find(t => t['@type'] === 'Video');
+    const general = tracks.find(t => t['@type'] === 'General');
+    const dur = Number(video?.Duration ?? general?.Duration);
+    const fps = Number(video?.FrameRate ?? video?.FrameRate_Original ?? video?.FrameRate_Nominal) || null;
+    const frames = Number(video?.FrameCount) || null;
+    const finalDur = Number.isFinite(dur) && dur > 0 ? dur : (frames && fps ? frames / fps : NaN);
+    if (Number.isFinite(finalDur) && finalDur > 0) {
+      return { width: Number(video?.Width) || null, height: Number(video?.Height) || null, duration: finalDur };
+    }
+  } catch {}
+  return new Promise((resolve, reject) => {
+    const v = document.createElement('video'), url = URL.createObjectURL(file);
+    v.preload = 'metadata';
+    v.onloadedmetadata = () => { const out = { width: v.videoWidth, height: v.videoHeight, duration: v.duration }; URL.revokeObjectURL(url); resolve(out); };
+    v.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Video okunamadı.')); };
+    v.src = url;
+  });
+}
+
+function renderFramerPad() {
+  framerPad.hidden = framerNotes.length === 0;
+  padCount.textContent = framerNotes.length;
+  padList.innerHTML = framerNotes.map(n => {
+    if (n.error) {
+      return `<div class="pad-item is-err"><button type="button" class="pad-del" data-del="${n.id}" title="Sil">×</button><div class="pad-name">${escHtml(n.name)}</div><div class="pad-metrics" style="color:#991b1b">${escHtml(n.error)}</div></div>`;
+    }
+    return `<div class="pad-item"><button type="button" class="pad-del" data-del="${n.id}" title="Sil">×</button><div class="pad-name">${escHtml(n.name)}</div><div class="pad-metrics"><span class="pad-sec">${n.rounded} sn</span><span class="pad-frames">${n.tc} · ${n.frames.toLocaleString('tr-TR')} kare</span><span class="pad-res">${escHtml(n.res)}</span></div></div>`;
+  }).join('');
+}
+
+padList.addEventListener('click', e => {
+  const btn = e.target.closest('[data-del]');
+  if (!btn) return;
+  const idx = framerNotes.findIndex(x => x.id === btn.dataset.del);
+  if (idx >= 0) { framerNotes.splice(idx, 1); renderFramerPad(); }
+});
+document.getElementById('padClear').addEventListener('click', () => {
+  framerNotes.length = 0;
+  renderFramerPad();
+  views.framer.status.textContent = '';
+});
+
+async function handleFramerFiles(fileList) {
+  const files = [...fileList];
+  if (!files.length) return;
+  views.framer.status.textContent = `${files.length} video inceleniyor…`;
+  for (const file of files) {
+    const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
+    try {
+      const meta = await probeVideoMeta(file);
+      const frames = Math.max(0, Math.round(meta.duration * TARGET_FPS));
+      const s = Math.floor(frames / TARGET_FPS);
+      const f = frames % TARGET_FPS;
+      const rounded = s + (f >= 13 ? 1 : 0);
+      const tc = `${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}`;
+      const res = meta.width && meta.height ? `${Math.round(meta.width)}×${Math.round(meta.height)}` : '—';
+      framerNotes.unshift({ id, name: file.name, rounded, tc, frames, res });
+    } catch (err) {
+      framerNotes.unshift({ id, name: file.name, error: err?.message || 'Okunamadı' });
+    }
+    renderFramerPad();
+  }
+  views.framer.status.textContent = `${files.length} video sağdaki not kağıdına eklendi.`;
+}
+
 // File inputs
 document.getElementById('in-format').addEventListener('change', e => {
   launchInNewTab('format', e.target.files);
   e.target.value = '';
 });
 document.getElementById('in-framer').addEventListener('change', e => {
-  launchInNewTab('framer', e.target.files);
+  handleFramerFiles(e.target.files);
   e.target.value = '';
 });
 document.getElementById('in-altbant-folder').addEventListener('change', e => {
@@ -424,6 +652,10 @@ document.querySelectorAll('[data-drop]').forEach(zone => {
   zone.addEventListener('drop', e => {
     e.preventDefault();
     zone.classList.remove('drag');
+    if (key === 'framer') {
+      handleFramerFiles(e.dataTransfer.files);
+      return;
+    }
     const filesOrPromise = key === 'altbant' ? collectDroppedFiles(e.dataTransfer) : [...e.dataTransfer.files];
     const opts = key === 'altbant' ? { includeMov: document.getElementById('opt-mov').checked, autoStart: true } : {};
     launchInNewTab(key, filesOrPromise, opts);
