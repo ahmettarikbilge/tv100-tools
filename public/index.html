@@ -132,10 +132,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
 /* Framer Sticky Note Pad (Sağ köşe post-it) */
 .framer-pad {
   position: fixed;
-  top: 74px;
-  right: 20px;
+  top: 78px;
+  right: max(24px, calc(50% - 670px));
   width: 300px;
-  max-height: calc(100vh - 96px);
+  max-height: calc(100vh - 104px);
   display: flex;
   flex-direction: column;
   background: linear-gradient(175deg, #fff8cc 0%, #fef0a6 100%);
@@ -566,7 +566,7 @@ function renderFramerPad() {
     if (n.error) {
       return `<div class="pad-item is-err"><button type="button" class="pad-del" data-del="${n.id}" title="Sil">×</button><div class="pad-name">${escHtml(n.name)}</div><div class="pad-metrics" style="color:#991b1b">${escHtml(n.error)}</div></div>`;
     }
-    return `<div class="pad-item"><button type="button" class="pad-del" data-del="${n.id}" title="Sil">×</button><div class="pad-name">${escHtml(n.name)}</div><div class="pad-metrics"><span class="pad-sec">${n.rounded} sn</span><span class="pad-frames">${n.tc} · ${n.frames.toLocaleString('tr-TR')} kare</span><span class="pad-res">${escHtml(n.res)}</span></div></div>`;
+    return `<div class="pad-item"><button type="button" class="pad-del" data-del="${n.id}" title="Sil">×</button><div class="pad-name">${escHtml(n.name)}</div><div class="pad-metrics"><span class="pad-frames">${n.secs} sn ${n.remFrames} kare</span><span class="pad-sec">Yayın: ${n.rounded} sn</span><span class="pad-res">${escHtml(n.res)}</span></div></div>`;
   }).join('');
 }
 
@@ -591,12 +591,11 @@ async function handleFramerFiles(fileList) {
     try {
       const meta = await probeVideoMeta(file);
       const frames = Math.max(0, Math.round(meta.duration * TARGET_FPS));
-      const s = Math.floor(frames / TARGET_FPS);
-      const f = frames % TARGET_FPS;
-      const rounded = s + (f >= 13 ? 1 : 0);
-      const tc = `${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}`;
+      const secs = Math.floor(frames / TARGET_FPS);
+      const remFrames = frames % TARGET_FPS;
+      const rounded = secs + (remFrames >= 13 ? 1 : 0);
       const res = meta.width && meta.height ? `${Math.round(meta.width)}×${Math.round(meta.height)}` : '—';
-      framerNotes.unshift({ id, name: file.name, rounded, tc, frames, res });
+      framerNotes.unshift({ id, name: file.name, secs, remFrames, rounded, frames, res });
     } catch (err) {
       framerNotes.unshift({ id, name: file.name, error: err?.message || 'Okunamadı' });
     }
