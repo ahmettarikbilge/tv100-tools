@@ -38,6 +38,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
 .weather-links{display:flex;align-items:center;gap:6px;margin-left:auto;white-space:nowrap}
 .weather-place{display:inline-flex;align-items:center;justify-content:center;border:1px solid #42efff55;border-radius:3px;background:#102b44;color:#aeefff;padding:5px 8px;font:700 11px Arial,sans-serif;letter-spacing:.04em;text-decoration:none;transition:background .15s,border-color .15s,box-shadow .15s}
 .weather-place:hover,.weather-place:focus-visible{outline:none;background:#174368;border-color:#42efff;box-shadow:0 0 12px #42efff38}
+.date-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid #355270;border-radius:3px;
+  background:#0a1628;color:#d6e8f8;
+  padding:5px 9px;font:700 10.5px/1 Arial,sans-serif;letter-spacing:.04em;
+  cursor:pointer;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  transition:background .15s,border-color .15s,box-shadow .15s,color .15s;
+}
+.date-pill svg{width:12px;height:12px;color:#5fd8ea;flex:none}
+.date-pill:hover,.date-pill:focus-visible,.date-pill.active{
+  outline:none;background:#132a47;border-color:#42efff;color:#ffffff;
+  box-shadow:0 0 12px #42efff38;
+}
 .side{display:flex;flex-direction:column;align-items:center;padding:13px 3px 8px;min-height:100%;color:#b9c5d6}.side-logo{font:900 18px/1 Arial,sans-serif;letter-spacing:-1px;color:#f5f7fb}.side-logo span{color:var(--red)}.side-caption{font-size:8px;letter-spacing:.18em;margin-top:4px;color:#8495ac}.knob{margin-top:24px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#707b8b,#333c4c 38%,#101722 70%);border:2px solid #697385;box-shadow:inset 0 1px 4px #fff3,0 2px 4px #000}.knob:after{content:"";display:block;width:2px;height:10px;background:#d5dce6;margin:4px auto 0;transform:rotate(23deg);transform-origin:bottom}.knob.small{width:27px;height:27px;margin-top:13px}.speaker-label{font-size:7px;letter-spacing:.18em;color:#7f8ea3;margin:24px 0 7px}.speaker{display:grid;grid-template-columns:repeat(5,4px);gap:6px 7px;padding:8px 7px;border-radius:18px;background:#131a26;border:1px solid #394352}.speaker i{width:4px;height:4px;border-radius:50%;background:#667181;box-shadow:inset 0 1px 1px #000}
 .channel{margin-top:auto;font:700 8px/1 Arial,sans-serif;letter-spacing:.12em;color:#697a90}.stand{width:245px;height:18px;margin:-1px auto 0;background:linear-gradient(180deg,#30394a,#151b27);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);filter:drop-shadow(0 5px 8px #000)}.base{width:310px;height:17px;margin:0 auto;background:linear-gradient(180deg,#364153,#171d2b 70%);border:1px solid #4b5567;border-radius:50% 50% 9px 9px;box-shadow:0 10px 20px #0009}
 .console{position:relative;width:min(900px,94%);height:105px;margin:0 auto;filter:drop-shadow(0 14px 12px #0009)}.console-top{position:absolute;z-index:2;inset:0 0 auto;height:20px;border:1px solid #c28a51;border-bottom:3px solid #4a2512;border-radius:4px;background:linear-gradient(90deg,#3d1e11 0%,#774328 12%,#a56a3d 27%,#593019 48%,#9b6035 68%,#492412 88%,#87502b 100%);box-shadow:inset 0 2px 2px #f5d49a66,inset 0 -4px 7px #281208,0 3px 4px #0008}.console-top:after{content:"";position:absolute;inset:4px 10px;background:repeating-linear-gradient(90deg,#f0c07a00 0 23px,#f0c07a18 24px,#35170922 26px 31px,#f0c07a00 34px 58px);border-top:1px solid #e0ad6d55;border-bottom:1px solid #32170c88}.console-apron{position:absolute;left:2.5%;right:2.5%;top:17px;height:53px;overflow:hidden;border:1px solid #a56b3e;background:linear-gradient(90deg,#34190f,#704126 15%,#4b2615 34%,#81502e 50%,#4a2414 69%,#75452a 87%,#34190f);box-shadow:inset 0 3px 5px #d8a36b33,inset 0 -5px 8px #1b0d08}.console-apron:before{content:"";position:absolute;inset:4px;border:1px solid #d2a36c88;box-shadow:inset 0 0 0 2px #3a1a0c66;pointer-events:none}.carving{position:absolute;inset:6px 12px;width:calc(100% - 24px);height:calc(100% - 12px);opacity:.83}.console-leg{position:absolute;z-index:1;top:65px;width:38px;height:34px;border:1px solid #9b6439;background:linear-gradient(90deg,#32180d,#8a542f 25%,#482311 52%,#9a6035 77%,#32180d);box-shadow:inset 0 0 0 3px #40200f, inset 0 0 0 4px #c28a51}.console-leg.left{left:8%}.console-leg.right{right:8%}.console-leg:after{content:"";position:absolute;left:-5px;right:-5px;bottom:-6px;height:7px;border:1px solid #98643d;border-radius:2px;background:linear-gradient(90deg,#351a0e,#a36a3c,#3a1c0e)}.console-crossbar{position:absolute;left:16%;right:16%;bottom:10px;height:10px;border:1px solid #80502e;background:linear-gradient(90deg,#3c1d10,#8d5731 22%,#482310 50%,#8c5630 80%,#3c1d10);box-shadow:inset 0 2px 2px #d6a06a44}
@@ -128,6 +142,111 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
 }
 .tv-check input { accent-color: var(--cyan); }
 .tv-status { font-size: 11px; color: #7ae5b8; min-height: 16px; }
+
+/* In-TV Calendar PDF Builder */
+.cal-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1.5px solid #304b69;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #10243ecc, #0a182ccc);
+}
+.cal-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.cal-mode-btn {
+  padding: 10px 8px;
+  border: 1px solid #345270;
+  border-radius: 8px;
+  background: #0c1d33;
+  color: #b5cde3;
+  font: 700 13px/1.2 inherit;
+  cursor: pointer;
+  transition: .14s;
+}
+.cal-mode-btn:hover { border-color: #5ca5c8; color: #fff; background: #142c4a; }
+.cal-mode-btn.active {
+  background: #176fa8;
+  border-color: #42efff;
+  color: #fff;
+  box-shadow: 0 0 14px #42efff2a;
+}
+.cal-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.cal-field label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #8fb1d1;
+  margin-bottom: 5px;
+}
+.cal-field select {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #375574;
+  border-radius: 7px;
+  background: #091627;
+  color: #edf6ff;
+  font: 600 13px inherit;
+  cursor: pointer;
+}
+.cal-field select:focus { outline: 2px solid #42efff44; border-color: #42efff; }
+.cal-info {
+  font-size: 12px;
+  color: #a9c6e0;
+  padding: 9px 12px;
+  border-radius: 7px;
+  background: #091525;
+  border: 1px solid #233b56;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cal-info b { color: #e8f5ff; }
+.cal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cal-dl-btn {
+  flex: 1;
+  min-width: 150px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: #168b84;
+  color: #fff;
+  font: 700 13px inherit;
+  cursor: pointer;
+  transition: .14s;
+}
+.cal-dl-btn:hover { background: #1aa59c; }
+.cal-preview-btn {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid #3b5c7d;
+  border-radius: 8px;
+  background: #10243d;
+  color: #c2e7f7;
+  font: 700 12.5px inherit;
+  cursor: pointer;
+  transition: .14s;
+}
+.cal-preview-btn:hover { border-color: #42efff; color: #fff; background: #163354; }
 
 /* Framer Sticky Note Pad (Sağ köşe post-it) */
 .framer-pad {
@@ -333,6 +452,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
             <a class="weather-place" href="https://www.windy.com/41.070/28.996?temp,41.070,28.996,10" target="_blank" rel="noopener noreferrer" aria-label="Mecidiyeköy hava tahminini Windy'de aç">Mecidiyeköy</a>
             <a class="weather-place" href="https://www.windy.com/40.967/29.267?temp,40.967,29.267,10" target="_blank" rel="noopener noreferrer" aria-label="Sultanbeyli hava tahminini Windy'de aç">Sultanbeyli</a>
           </div>
+          <button type="button" class="date-pill" id="todayBtn" title="Yazdırılabilir Takvim PDF hazırla" aria-label="Takvim PDF oluşturucuyu aç">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span id="todayLabel">--</span>
+          </button>
           <div class="onair" id="clock" aria-label="Saat">00:00:00</div>
         </div>
 
@@ -433,6 +556,40 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
           </div>
           <div class="tv-status" id="st-altbant"></div>
         </section>
+
+        <!-- TV İÇİ: TAKVİM PDF -->
+        <section class="tv-app" id="view-calendar" hidden>
+          <div class="tv-app-bar">
+            <span class="tv-app-title">Planlama Takvimi · A4 PDF</span>
+            <span class="tv-app-badge">Baskıya hazır · Sade tasarım</span>
+          </div>
+          <div class="cal-box">
+            <div class="cal-modes" role="group" aria-label="Takvim dönemi">
+              <button type="button" class="cal-mode-btn active" data-cal-mode="monthly">Aylık</button>
+              <button type="button" class="cal-mode-btn" data-cal-mode="quarterly">3 Aylık</button>
+              <button type="button" class="cal-mode-btn" data-cal-mode="yearly">Yıllık</button>
+            </div>
+            <div class="cal-fields">
+              <div class="cal-field">
+                <label for="calYear">Yıl</label>
+                <select id="calYear"></select>
+              </div>
+              <div class="cal-field" id="calMonthWrap">
+                <label for="calMonth" id="calMonthLabel">Ay</label>
+                <select id="calMonth"></select>
+              </div>
+            </div>
+            <div class="cal-info">
+              <span id="calSummary"><b>—</b></span>
+              <span id="calPaper">A4 Yatay</span>
+            </div>
+            <div class="cal-actions">
+              <button type="button" class="cal-dl-btn" id="calDownload">PDF İndir ↓</button>
+              <button type="button" class="cal-preview-btn" id="calPreview">Önizle / Yazdır ↗</button>
+            </div>
+          </div>
+          <div class="tv-status" id="st-calendar"></div>
+        </section>
       </div>
     </div>
     <aside class="side"><div class="side-logo">TV<span>100</span></div><div class="side-caption">NEON EDITION</div><div class="knob"></div><div class="knob small"></div><div class="speaker-label">SPEAKER</div><div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="channel" id="channelBadge">CH 100</div></aside>
@@ -449,10 +606,14 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;ba
 </aside>
 <script type="module">
 import mediaInfoFactory from '/framer/vendor/mediainfo.min.js';
+import { MONTHS_TR, generateCalendarPdf } from '/takvim/calendar-pdf.js';
 const clock = document.getElementById('clock');
+const todayBtn = document.getElementById('todayBtn');
+const todayLabel = document.getElementById('todayLabel');
 function updateClock() {
   const d = new Date();
   clock.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(v => String(v).padStart(2, '0')).join(':');
+  todayLabel.textContent = d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 updateClock();
 setInterval(updateClock, 1000);
@@ -466,7 +627,8 @@ const navIconBack = document.getElementById('navIconBack');
 const views = {
   format: { el: document.getElementById('view-format'), url: '/format/?from=tv', ch: 'CH 01', label: 'Ana Menü', status: document.getElementById('st-format') },
   framer: { el: document.getElementById('view-framer'), url: '/framer/?from=tv', ch: 'CH 02', label: 'Ana Menü', status: document.getElementById('st-framer') },
-  altbant: { el: document.getElementById('view-altbant'), url: '/alt-bant/?from=tv', ch: 'CH 03', label: 'Ana Menü', status: document.getElementById('st-altbant') }
+  altbant: { el: document.getElementById('view-altbant'), url: '/alt-bant/?from=tv', ch: 'CH 03', label: 'Ana Menü', status: document.getElementById('st-altbant') },
+  calendar: { el: document.getElementById('view-calendar'), url: '', ch: 'CH 04', label: 'Ana Menü', status: document.getElementById('st-calendar') }
 };
 
 function showView(key) {
@@ -477,12 +639,84 @@ function showView(key) {
   }
   const inSub = Boolean(key);
   screenNav.classList.toggle('is-back', inSub);
+  todayBtn.classList.toggle('active', key === 'calendar');
   navIconHome.hidden = inSub;
   navIconBack.hidden = !inSub;
   screenTitle.textContent = inSub ? views[key].label : 'TV100 Araçları';
   screenNav.setAttribute('aria-label', inSub ? 'Ana menüye dön' : 'TV100 Araçları');
   channelBadge.textContent = inSub ? views[key].ch : 'CH 100';
 }
+
+todayBtn.addEventListener('click', () => showView(views.calendar.el.hidden ? 'calendar' : null));
+
+// Calendar PDF builder controls
+let calMode = 'monthly';
+const calYearSel = document.getElementById('calYear');
+const calMonthSel = document.getElementById('calMonth');
+const calMonthWrap = document.getElementById('calMonthWrap');
+const calMonthLabel = document.getElementById('calMonthLabel');
+const calSummary = document.getElementById('calSummary');
+const calPaper = document.getElementById('calPaper');
+const nowDate = new Date();
+for (let y = nowDate.getFullYear() - 1; y <= nowDate.getFullYear() + 4; y++) {
+  calYearSel.add(new Option(String(y), String(y)));
+}
+calYearSel.value = String(nowDate.getFullYear());
+MONTHS_TR.forEach((m, idx) => calMonthSel.add(new Option(m, String(idx))));
+calMonthSel.value = String(nowDate.getMonth());
+
+function updateCalSummary() {
+  const y = Number(calYearSel.value);
+  const m = Number(calMonthSel.value);
+  calMonthWrap.hidden = calMode === 'yearly';
+  calMonthLabel.textContent = calMode === 'quarterly' ? 'Başlangıç Ayı' : 'Ay';
+  if (calMode === 'monthly') {
+    calSummary.innerHTML = `<b>${MONTHS_TR[m]} ${y}</b> · Tek sayfa aylık planlama`;
+    calPaper.textContent = 'A4 Yatay';
+  } else if (calMode === 'quarterly') {
+    const end = new Date(y, m + 2, 1);
+    calSummary.innerHTML = `<b>${MONTHS_TR[m]} – ${MONTHS_TR[end.getMonth()]} ${end.getFullYear()}</b> · Yan yana 3 ay`;
+    calPaper.textContent = 'A4 Yatay';
+  } else {
+    calSummary.innerHTML = `<b>${y} Tüm Yıl</b> · 12 ay tek sayfada`;
+    calPaper.textContent = 'A4 Dikey';
+  }
+}
+document.querySelectorAll('[data-cal-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    calMode = btn.dataset.calMode;
+    document.querySelectorAll('[data-cal-mode]').forEach(b => b.classList.toggle('active', b === btn));
+    updateCalSummary();
+  });
+});
+calYearSel.addEventListener('change', updateCalSummary);
+calMonthSel.addEventListener('change', updateCalSummary);
+updateCalSummary();
+
+async function runCalendarPdf(previewOnly = false) {
+  const year = Number(calYearSel.value);
+  const month = Number(calMonthSel.value);
+  views.calendar.status.textContent = 'PDF hazırlanıyor…';
+  try {
+    const { pdfBlob, filename } = await generateCalendarPdf({ mode: calMode, year, month });
+    const url = URL.createObjectURL(pdfBlob);
+    if (previewOnly) {
+      window.open(url, '_blank');
+      views.calendar.status.textContent = `${filename} yeni sekmede açıldı.`;
+    } else {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      views.calendar.status.textContent = `${filename} indirildi.`;
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (err) {
+    views.calendar.status.textContent = 'PDF oluşturulamadı: ' + (err?.message || 'Hata');
+  }
+}
+document.getElementById('calDownload').addEventListener('click', () => runCalendarPdf(false));
+document.getElementById('calPreview').addEventListener('click', () => runCalendarPdf(true));
 
 document.querySelectorAll('[data-open]').forEach(btn =>
   btn.addEventListener('click', () => showView(btn.dataset.open))
