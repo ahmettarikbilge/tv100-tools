@@ -177,10 +177,14 @@ function drawMiniMonth(ctx, x, y, w, h, year, month, compact = false) {
   ctx.textAlign = 'center';
   ctx.fillText(`${MONTHS_TR[month]} ${year}`, x + w / 2, y + (compact ? 35 : 44));
 
+  const firstDay = mondayIndex(new Date(year, month, 1).getDay());
+  const totalDays = daysInMonth(year, month);
+  const rows = Math.ceil((firstDay + totalDays) / 7);
+
   const colW = w / 7;
   const bodyTop = y + titleH + headH;
   const bodyH = h - titleH - headH;
-  const rowH = bodyH / 6;
+  const rowH = bodyH / rows;
 
   // Weekday headers
   for (let c = 0; c < 7; c++) {
@@ -196,12 +200,10 @@ function drawMiniMonth(ctx, x, y, w, h, year, month, compact = false) {
     ctx.fillText(DAYS_SHORT[c], cx + colW / 2, y + titleH + (compact ? 26 : 31));
   }
 
-  // Day grid (always 6 rows for crisp alignment)
-  const firstDay = mondayIndex(new Date(year, month, 1).getDay());
-  const totalDays = daysInMonth(year, month);
+  // Day grid (exact week count — no empty trailing row)
   let day = 1;
 
-  for (let r = 0; r < 6; r++) {
+  for (let r = 0; r < rows; r++) {
     for (let c = 0; c < 7; c++) {
       const idx = r * 7 + c;
       const cx = x + c * colW;
