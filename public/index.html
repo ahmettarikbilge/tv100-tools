@@ -675,8 +675,8 @@ function updateCalSummary() {
     calPaper.textContent = 'A4 Yatay';
   } else if (calMode === 'quarterly') {
     const end = new Date(y, m + 2, 1);
-    calSummary.innerHTML = `<b>${MONTHS_TR[m]} – ${MONTHS_TR[end.getMonth()]} ${end.getFullYear()}</b> · Yan yana 3 ay`;
-    calPaper.textContent = 'A4 Yatay';
+    calSummary.innerHTML = `<b>${MONTHS_TR[m]} – ${MONTHS_TR[end.getMonth()]} ${end.getFullYear()}</b> · Alt alta 3 ay`;
+    calPaper.textContent = 'A4 Dikey';
   } else {
     calSummary.innerHTML = `<b>${y} Tüm Yıl</b> · 12 ay tek sayfada`;
     calPaper.textContent = 'A4 Dikey';

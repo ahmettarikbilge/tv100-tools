@@ -237,12 +237,12 @@ function drawMiniMonth(ctx, x, y, w, h, year, month, compact = false) {
 }
 
 function drawQuarterly(ctx, W, H, year, startMonth) {
-  const m = 100;
+  const m = 86;
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, W, H);
 
   ctx.fillStyle = '#2b3f66';
-  ctx.fillRect(m, m - 22, W - m * 2, 6);
+  ctx.fillRect(m, m - 20, W - m * 2, 6);
 
   const months = [0, 1, 2].map(offset => {
     const d = new Date(year, startMonth + offset, 1);
@@ -251,22 +251,22 @@ function drawQuarterly(ctx, W, H, year, startMonth) {
   const rangeTitle = `${MONTHS_TR[months[0].m]} – ${MONTHS_TR[months[2].m]} ${months[2].y}`;
 
   ctx.fillStyle = '#14233c';
-  ctx.font = '800 62px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
-  ctx.fillText(rangeTitle, m, m + 56);
+  ctx.font = '800 58px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+  ctx.fillText(rangeTitle, m, m + 52);
 
   ctx.fillStyle = '#6c7c94';
-  ctx.font = '600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+  ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText('3 AYLIK PLANLAMA TAKVİMİ', W - m, m + 48);
+  ctx.fillText('3 AYLIK PLANLAMA TAKVİMİ', W - m, m + 46);
   ctx.textAlign = 'left';
 
-  const topY = m + 98;
+  const topY = m + 86;
   const gap = 36;
-  const cardW = (W - m * 2 - gap * 2) / 3;
-  const cardH = H - topY - m - 36;
+  const cardW = W - m * 2;
+  const cardH = (H - topY - m - 34 - gap * 2) / 3;
 
   months.forEach((item, i) => {
-    drawMiniMonth(ctx, m + i * (cardW + gap), topY, cardW, cardH, item.y, item.m, false);
+    drawMiniMonth(ctx, m, topY + i * (cardH + gap), cardW, cardH, item.y, item.m, false);
   });
 
   drawFooter(ctx, W, H, m, rangeTitle);
@@ -311,7 +311,7 @@ function drawYearly(ctx, W, H, year) {
 
 export async function generateCalendarPdf({ mode, year, month }) {
   // A4 at ~220 DPI (razor sharp for printing, light file size ~350 KB)
-  const isLandscape = mode === 'monthly' || mode === 'quarterly';
+  const isLandscape = mode === 'monthly';
   const W = isLandscape ? 2576 : 1820;
   const H = isLandscape ? 1820 : 2576;
   const widthPt = isLandscape ? 841.89 : 595.28;
